@@ -16,7 +16,12 @@
 
 ### Added
 
-- 
+- `architecture-design` 新增系统架构与现状基线：新系统或新增模块时先盘点目标工程的模块地图、基础设施、分层约定、技术栈与可复用组件，再确定架构风格、分层与依赖规则、技术栈与横切关注点，并集中说明新模块与现有系统的接入关系；架构图按 Context／Container／Component 分级。
+
+### Changed
+
+- `architecture-design` 的整体方案要点、图示选择与交接检查同步引用现状基线与接入关系，复用项须在代码中核实，未核实的标为假设。
+- 同步更新 `docs/wiki/modules/design-skills.md`。
 
 ---
 

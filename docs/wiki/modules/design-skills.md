@@ -11,7 +11,7 @@
 | `grilling` | 用户指定的计划、决策、设计或想法 | 对话中的决策摘要、理由与待定项，由用户确认共识 | 共识前实施计划、自动启动其他流程 |
 | `pm` | 想法、需求变更、已有材料 | 默认 `prd.html`，含业务规则、范围、用户故事、验收标准、假设与开放问题 | 技术选型、架构、实施 |
 | `prototype` | PRD、对话需求、截图、现有页面 | 可离线走查的 HTML 与清单，按需含多方案探索和可重置引导场景 | 生产组件、连接真实服务、实施 |
-| `architecture-design` | 需求、PRD、原型、已有方案或工程事实 | 默认 `spec.html`，含边界、流程、数据归属、契约与风险验证 | 生产代码、数据库变更、发布 |
+| `architecture-design` | 需求、PRD、原型、已有方案或工程事实 | 默认 `spec.html`，含现状基线、架构与接入关系、边界、流程、数据归属、契约与风险验证 | 生产代码、数据库变更、发布 |
 | `architecture-scout` | 指定范围 | 默认 HTML 架构机会报告，允许零候选 | 修改代码 |
 | `research` | 需要多步取证的问题 | 有证据的结论与不确定性说明 | 简单事实查询 |
 | `test-design` | 业务规则、已有材料 | 默认 HTML 测试设计，含用例与断言缺口 | 编写或执行测试、运行覆盖率/突变工具 |
@@ -48,6 +48,8 @@
 
 先建立依据与约束，再按决策点比较：改起来代价大且有两个以上可行选项的，由用户决定后才定稿，问题集中一次提出；其余由架构师直接选定并记录理由（标为“AI 选定，可推翻”）。不列不满足约束或已被否决的陪衬选项，spec 正文只留结论，完整比较移入附录（[方案比较与决策](../../../skills/architecture-design/references/decisions.md)）。单端任务不凭空增加另一端。交付可含契约、Schema、迁移草案与关键伪代码，不写生产实现。数据库设计要比较迁移脚本与实际 Schema，没有连接时标明环境未核实（[architecture-design/SKILL.md](../../../skills/architecture-design/SKILL.md)）。
 
+新系统或新增模块／服务时，先盘点目标工程的现状基线（模块地图、基础设施、分层约定、技术栈、可复用组件），再确定架构风格、分层与依赖规则、技术栈和横切关注点，并集中说明新模块与现有系统的接入关系：所在层、依赖与被依赖、复用的基础设施、数据归属。现状不是需求，但是约束和复用来源，复用项须在代码中核实；只在既有模块内部改动时引用已有基线，只说明受影响边界。架构图按 Context／Container／Component 分级（[系统架构与现状基线](../../../skills/architecture-design/references/system-architecture.md)）。
+
 表结构变更须在正文解释表用途与字段含义：新表覆盖全部字段，已有表覆盖变更及受影响字段，并与物理定义一致；关键语义未定不能标为可实施（[专项设计要点](../../../skills/architecture-design/references/specialist-design.md#表用途与字段字典)）。
 
 方案读者定为项目开发者：熟悉项目，但不一定熟悉每个技术领域，也没参与生成对话。新概念和跨领域术语在首次出现处定义，关键约束写明原因；文档分为跨端可读的概览、设计主体和默认折叠的附录，决策来源与授权集中记录，正文只保留当前有效设计。章节标题统一用名词短语，同类内容固定叫法，不写“数据怎么存”“验收看什么”这类口语化提问（[读者与写法](../../../skills/architecture-design/references/readability.md)）。
@@ -73,7 +75,7 @@
 | 共享蓝图母版 | [_shared/assets/document-themes](../../../skills/_shared/assets/document-themes) |
 | PRD 模板与 HTML 交付 | [pm/references](../../../skills/pm/references) |
 | 原型清单与 HTML 交付 | [prototype/references](../../../skills/prototype/references) |
-| 方案比较、质量验证、HTML 交付 | [architecture-design/references](../../../skills/architecture-design/references) |
+| 现状盘点、系统架构、方案比较、质量验证、HTML 交付 | [architecture-design/references](../../../skills/architecture-design/references) |
 | 侦察判据、候选模板与 HTML 交付 | [architecture-scout/references](../../../skills/architecture-scout/references) |
 | 测试设计模板 | [test-design/references](../../../skills/test-design/references) |
 
@@ -91,6 +93,7 @@
 - [skills/prototype/references/style-kit.md](../../../skills/prototype/references/style-kit.md)
 - [skills/prototype/references/structure-and-states.md](../../../skills/prototype/references/structure-and-states.md)
 - [skills/architecture-design/SKILL.md](../../../skills/architecture-design/SKILL.md)
+- [skills/architecture-design/references/system-architecture.md](../../../skills/architecture-design/references/system-architecture.md)
 - [skills/architecture-design/references/readability.md](../../../skills/architecture-design/references/readability.md)
 - [skills/architecture-scout/SKILL.md](../../../skills/architecture-scout/SKILL.md)
 - [skills/architecture-scout/references/html-delivery.md](../../../skills/architecture-scout/references/html-delivery.md)
