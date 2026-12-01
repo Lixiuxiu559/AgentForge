@@ -16,7 +16,14 @@
 
 ### Added
 
-- 
+- 共享蓝图字段示例 `skills/_shared/assets/document-themes/blueprint.example.json`：覆盖全部 16 个字段及母版已有组件的写法，`pm`、`architecture-design`、`architecture-scout`、`test-design` 的 HTML 交付说明统一引用它，并要求 `NAV_ITEMS` 锚点与 `DOCUMENT_SECTIONS` 的 section id 一一对应。
+
+### Changed
+
+- `pm`、`architecture-design`、`architecture-scout`、`test-design` 的 HTML 产物由“默认”改为硬约束：删除“既有正本约定优先／不擅自迁移／不强制另出 Markdown”等退回 Markdown 的出口；项目既有文档为 Markdown 时新产物仍写 HTML，修订旧 Markdown 文档时把完整内容迁入同目录 HTML 作为唯一正本；只有用户在本次对话明确要求 Markdown 才例外并标明非默认产物。
+- 上述四个技能的交付前自检新增“产物已生成且 `render-blueprint.mjs --check` 通过、没有另出 Markdown 正本或副本”；`architecture-scout` 的评分点同步调整，“已有正本格式”不再作为改用 Markdown 的理由。
+- `pm` 明确 `prd-template.md` 只用于核对信息完整性、“简单需求可以很短”指内容而非格式降级。
+- 同步更新 `docs/wiki/modules/design-skills.md`。
 
 ---
 

@@ -1,6 +1,6 @@
 # 候选报告模板
 
-以下是报告内容结构；默认按 `html-delivery.md` 转为语义 HTML，使用章节、候选卡片和对照表呈现，不要求另出 Markdown 副本。
+以下是报告内容结构；默认按 `html-delivery.md` 转为语义 HTML，使用章节、候选卡片和对照表呈现，不另出 Markdown 副本。
 
 ## 研究范围
 

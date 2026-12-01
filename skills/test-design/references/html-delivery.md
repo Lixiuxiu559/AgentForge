@@ -1,6 +1,6 @@
 # HTML 测试设计
 
-默认交付自包含的 `test-design.html`，不是在对话贴 HTML 代码，也不强制附一份重复 Markdown。内容参考结构使用 Markdown 不影响正式格式。
+产物固定为自包含的 `test-design.html`，不是在对话贴 HTML 代码，也不另出 Markdown 正本或副本。内容参考结构使用 Markdown 不影响正式格式。
 
 ## 默认视觉风格
 
@@ -8,7 +8,7 @@
 
 ## 生成与校验
 
-生成时优先调用共享渲染器，不自行写占位符替换：`node <skill-dir>/../_shared/scripts/render-blueprint.mjs --data <字段.json> --out <test-design.html>`。JSON 的键必须与模板中的 `{{...}}` 一致；交付前运行 `--check <test-design.html> --expect-h1 "<正文标题>"`，残留占位符或 `<h1>` 不一致即未通过。没有 Node 时，用 `\{\{[^}]+\}\}` 广谱替换并扫描。
+生成时优先调用共享渲染器，不自行写占位符替换：`node <skill-dir>/../_shared/scripts/render-blueprint.mjs --data <字段.json> --out <test-design.html>`。JSON 的键必须与模板中的 `{{...}}` 一致；交付前运行 `--check <test-design.html> --expect-h1 "<正文标题>"`，残留占位符或 `<h1>` 不一致即未通过。没有 Node 时，用 `\{\{[^}]+\}\}` 广谱替换并扫描。字段写法见共享 [示例](../../_shared/assets/document-themes/blueprint.example.json)：`NAV_ITEMS` 中每个 `<a href="#id">` 必须对应 `DOCUMENT_SECTIONS` 中同 `id` 的 `<section>`。
 
 ## 阅读结构
 
@@ -20,4 +20,4 @@
 
 提供适合桌面、窄屏与打印的布局，宽表格只在自身区域滚动，打印能展开必要详情。有浏览器时检查实际阅读与打印效果；无浏览器时静态核对结构、链接、规则覆盖和内容完整性，明确视觉未验证。文档自检不运行目标系统测试或分析工具。
 
-优先用户及项目约定位置；交付文件链接、关键缺口和实际检查范围。更新当前正本，用户明确要求其他格式时兼容，不自动启动任何后续流程。
+优先用户及项目约定位置；交付文件链接、关键缺口和实际检查范围。更新当前 HTML 正本；只有用户在本次对话明确要求 Markdown 时才按其要求产出并标明非默认产物，既有正本为 Markdown 时把完整内容写入 HTML 正本、不维护两份。不自动启动任何后续流程。

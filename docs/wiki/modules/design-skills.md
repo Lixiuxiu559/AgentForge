@@ -9,12 +9,14 @@
 | 技能 | 输入 | 交付物 | 明确不做 |
 |---|---|---|---|
 | `grilling` | 用户指定的计划、决策、设计或想法 | 对话中的决策摘要、理由与待定项，由用户确认共识 | 共识前实施计划、自动启动其他流程 |
-| `pm` | 想法、需求变更、已有材料 | 默认 `prd.html`，含业务规则、范围、用户故事、验收标准、假设与开放问题 | 技术选型、架构、实施 |
+| `pm` | 想法、需求变更、已有材料 | 固定 `prd.html`，含业务规则、范围、用户故事、验收标准、假设与开放问题；不产出 Markdown 正本 | 技术选型、架构、实施 |
 | `prototype` | PRD、对话需求、截图、现有页面 | 可离线走查的 HTML 与清单，按需含多方案探索和可重置引导场景 | 生产组件、连接真实服务、实施 |
-| `architecture-design` | 需求、PRD、原型、已有方案或工程事实 | 默认 `spec.html`，含现状基线、架构与接入关系、边界、流程、数据归属、契约与风险验证 | 生产代码、数据库变更、发布 |
-| `architecture-scout` | 指定范围 | 默认 HTML 架构机会报告，允许零候选 | 修改代码 |
+| `architecture-design` | 需求、PRD、原型、已有方案或工程事实 | 固定 `spec.html`，含现状基线、架构与接入关系、边界、流程、数据归属、契约与风险验证 | 生产代码、数据库变更、发布 |
+| `architecture-scout` | 指定范围 | 固定 HTML 架构机会报告，允许零候选 | 修改代码 |
 | `research` | 需要多步取证的问题 | 有证据的结论与不确定性说明 | 简单事实查询 |
-| `test-design` | 业务规则、已有材料 | 默认 HTML 测试设计，含用例与断言缺口 | 编写或执行测试、运行覆盖率/突变工具 |
+| `test-design` | 业务规则、已有材料 | 固定 HTML 测试设计，含用例与断言缺口 | 编写或执行测试、运行覆盖率/突变工具 |
+
+`pm`、`architecture-design`、`architecture-scout`、`test-design` 的产物格式是硬约束而非默认值：项目既有文档是 Markdown 时新产物仍写 HTML，编辑旧 Markdown 文档时把完整内容迁入同目录 HTML 作为唯一正本；只有用户在本次对话明确要求 Markdown 才例外，各技能交付前自检都要求 `render-blueprint.mjs --check` 通过。字段写法参照共享的 [blueprint.example.json](../../../skills/_shared/assets/document-themes/blueprint.example.json)。
 
 `pm`、`architecture-design`、`architecture-scout` 与 `test-design` 默认沿用 `skills/_shared/assets/document-themes/blueprint.html` 的蓝图内联样式与文档骨架，生成时直接写入实际内容，不各自重新设计主题。共享蓝图提供渲染/检查器：生成时优先调用，交付前检查残留占位符和正文标题，不一致视为未通过（[共享渲染器](../../../skills/_shared/scripts/render-blueprint.mjs)）。`prototype` 直接绘制产品页面，不读取或套用这份文档母版，也不以文档主题预览为前置，仍遵循用户需求与目标项目的样式基线。
 
@@ -66,7 +68,7 @@
 
 仅在用户明确要求架构机会调查时启动，先定范围、再取证、按硬门槛筛选候选，允许零候选；不修改代码，报告后停下等用户决定（[architecture-scout/SKILL.md](../../../skills/architecture-scout/SKILL.md)）。
 
-报告默认交付自包含 HTML，不强制另出 Markdown 副本；优先用户路径、项目约定和已有报告目录，无约定时保存到 `docs/architecture-scout/YYYY-MM-DD-主题.html`，共享目录下的文件名带 `architecture-scout` 前缀。页面包含范围与结论、候选证据和反证、三方案对照及迁移风险；零候选仍说明证据与限制。用户明确格式或已有正本约定优先（[HTML 报告交付](../../../skills/architecture-scout/references/html-delivery.md)）。
+报告固定为自包含 HTML，不另出 Markdown 正本或副本；优先用户路径、项目约定和已有报告目录，无约定时保存到 `docs/architecture-scout/YYYY-MM-DD-主题.html`，共享目录下的文件名带 `architecture-scout` 前缀。页面包含范围与结论、候选证据和反证、三方案对照及迁移风险；零候选仍说明证据与限制。只有用户本次明确要求 Markdown 才例外（[HTML 报告交付](../../../skills/architecture-scout/references/html-delivery.md)）。
 
 ## 关键实现
 
