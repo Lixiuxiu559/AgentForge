@@ -16,6 +16,14 @@
 
 ### Added
 
+- 
+
+---
+
+## [0.19.3] - 2026-12-01
+
+### Added
+
 - 共享蓝图字段示例 `skills/_shared/assets/document-themes/blueprint.example.json`：覆盖全部 16 个字段及母版已有组件的写法，`pm`、`architecture-design`、`architecture-scout`、`test-design` 的 HTML 交付说明统一引用它，并要求 `NAV_ITEMS` 锚点与 `DOCUMENT_SECTIONS` 的 section id 一一对应。
 
 ### Changed
