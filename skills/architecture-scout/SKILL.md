@@ -1,6 +1,6 @@
 ---
 name: architecture-scout
-description: 仅在用户明确要求架构机会调查时使用。调查值得深化的模块边界、跨模块修改的根因和难测试的结构，默认交付便于阅读的 HTML 报告；不修改代码，允许零候选。
+description: 仅在用户明确要求架构机会调查时使用。调查值得深化的模块边界、跨模块修改的根因和难测试的结构，产物固定为便于阅读的 HTML 报告，不产出 Markdown 正本；不修改代码，允许零候选。
 dsh-model-invocable: false
 ---
 
@@ -57,7 +57,7 @@ dsh-model-invocable: false
 
 ## 4. 只出报告，停下等用户
 
-默认按 [HTML 报告交付](references/html-delivery.md) 生成实际 HTML 文件，不强制另出 Markdown 副本。位置按顺序取第一个命中项：① 用户显式指定的路径；② 仓库明文约定（`AGENTS.md` / `CONTRIBUTING.md` / `README.md`）；③ 仓库已有报告类目录 `docs/research/`、`docs/architecture/`；④ 都没有时新建 `docs/architecture-scout/`（仓库无 `docs/` 则先建）。文件名 `YYYY-MM-DD-主题.html`；落在共享目录（如 `docs/research/`）时写成 `YYYY-MM-DD-architecture-scout-主题.html` 以区分来源。用户明确要求其他格式、已有正本约定或只要即时回答时遵循其要求。
+按 [HTML 报告交付](references/html-delivery.md) 生成实际 HTML 文件，不生成 Markdown 正本或副本。位置按顺序取第一个命中项：① 用户显式指定的路径；② 仓库明文约定（`AGENTS.md` / `CONTRIBUTING.md` / `README.md`）；③ 仓库已有报告类目录 `docs/research/`、`docs/architecture/`；④ 都没有时新建 `docs/architecture-scout/`（仓库无 `docs/` 则先建）。文件名 `YYYY-MM-DD-主题.html`；落在共享目录（如 `docs/research/`）时写成 `YYYY-MM-DD-architecture-scout-主题.html` 以区分来源。格式不跟随项目既有文件：已有报告目录里只有 Markdown 时仍写 HTML。只有用户在本次对话明确要求 Markdown 或只要即时回答时才按其要求产出，并标明这不是默认产物。
 
 默认视觉母版为从当前 `SKILL.md` 所在目录解析的 `../_shared/assets/document-themes/blueprint.html`。生成时读取并沿用其中的蓝图内联样式与文档骨架，直接写入本次内容；用户另有风格要求时优先。报告自包含、可离线阅读，不依赖网络 CDN。生成与校验使用 `../_shared/scripts/render-blueprint.mjs`，交付前运行 `--check`；残留占位符或正文标题不一致视为未通过。
 
@@ -68,6 +68,8 @@ dsh-model-invocable: false
 ## 质量自检
 
 评估不应只奖励“找到几个候选”。必须能正确回答“现在不值得改”，也必须面对看似浅但由 ADR、兼容性或性能约束支撑的反例。测试用例与评分点见 `references/evaluation-cases.md`。
+
+产物检查：报告 HTML 已生成且 `render-blueprint.mjs --check` 通过；没有另出 Markdown 正本或副本。
 
 ## References
 

@@ -1,6 +1,6 @@
 # HTML 报告交付
 
-默认交付自包含的 HTML 文件。`candidate-report.md` 是内容检查结构，用于组织语义正文，不是要求输出 Markdown，也不把整篇 Markdown 原文放进 `pre` 中代替排版。
+产物固定为自包含的 HTML 文件。`candidate-report.md` 是内容检查结构，用于组织语义正文，不是要求输出 Markdown，也不把整篇 Markdown 原文放进 `pre` 中代替排版。
 
 ## 风格与阅读结构
 
@@ -8,7 +8,7 @@
 
 ## 生成与校验
 
-生成时优先调用共享渲染器，不自行写占位符替换：`node <skill-dir>/../_shared/scripts/render-blueprint.mjs --data <字段.json> --out <report.html>`。JSON 的键必须与模板中的 `{{...}}` 一致；交付前运行 `--check <report.html> --expect-h1 "<正文标题>"`，残留占位符或 `<h1>` 不一致即未通过。没有 Node 时，用 `\{\{[^}]+\}\}` 广谱替换并扫描。
+生成时优先调用共享渲染器，不自行写占位符替换：`node <skill-dir>/../_shared/scripts/render-blueprint.mjs --data <字段.json> --out <report.html>`。JSON 的键必须与模板中的 `{{...}}` 一致；交付前运行 `--check <report.html> --expect-h1 "<正文标题>"`，残留占位符或 `<h1>` 不一致即未通过。没有 Node 时，用 `\{\{[^}]+\}\}` 广谱替换并扫描。字段写法见共享 [示例](../../_shared/assets/document-themes/blueprint.example.json)：`NAV_ITEMS` 中每个 `<a href="#id">` 必须对应 `DOCUMENT_SECTIONS` 中同 `id` 的 `<section>`。
 
 首屏概括调查范围、git 基线、结论、推荐候选及主要不确定性；提供章节和候选的稳定锚点。每个候选使用独立章节或卡片，证据强度、真实摩擦、反证和迁移风险默认可见，“维持现状／最小整理／结构性深化”用表格对照。长代码、历史明细和补充证据可折叠，完整内容仍保留在文件中。
 
@@ -24,4 +24,4 @@
 
 有可用浏览器或渲染工具时查看实际产物，检查桌面与窄屏的目录、锚点、表格、折叠和打印效果；宽表格／代码只在自身容器滚动，不产生整页水平溢出，打印时展开必要细节。无工具时静态核对内容完整性、结构与链接，并说明视觉未验证。
 
-交付实际文件链接、关键结论和未验证项。修订时更新当前 HTML 正本，不手工维护重复 Markdown；用户明确指定其他格式或项目已有正本约定时优先，说明当前有效版本。
+交付实际文件链接、关键结论和未验证项。修订时更新当前 HTML 正本，不手工维护重复 Markdown；产物固定为 HTML：只有用户在本次对话中明确要求 Markdown 时才按其要求产出并标明非默认产物；已有正本为 Markdown 时，把当前有效报告完整写入 HTML 正本并说明其为唯一依据，不维护两份内容。

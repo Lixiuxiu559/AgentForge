@@ -1,6 +1,6 @@
 # HTML 设计文档
 
-正式默认产物是面向人阅读、同时可供 agent 交接的 `spec.html`。内容参考和技能本身仍可使用 Markdown，不代表业务产物需要再生成一份 Markdown。
+正式产物固定为面向人阅读、同时可供 agent 交接的 `spec.html`。内容参考和技能本身仍可使用 Markdown，不代表业务产物需要再生成一份 Markdown。
 
 ## 默认视觉风格
 
@@ -8,7 +8,7 @@
 
 ## 生成与校验
 
-生成时优先调用共享渲染器，不自行写占位符替换：`node <skill-dir>/../_shared/scripts/render-blueprint.mjs --data <字段.json> --out <spec.html>`。JSON 的键必须与模板中的 `{{...}}` 一致；交付前运行 `--check <spec.html> --expect-h1 "<正文标题>"`，残留占位符或 `<h1>` 不一致即未通过。没有 Node 时，用 `\{\{[^}]+\}\}` 广谱替换并扫描。
+生成时优先调用共享渲染器，不自行写占位符替换：`node <skill-dir>/../_shared/scripts/render-blueprint.mjs --data <字段.json> --out <spec.html>`。JSON 的键必须与模板中的 `{{...}}` 一致；交付前运行 `--check <spec.html> --expect-h1 "<正文标题>"`，残留占位符或 `<h1>` 不一致即未通过。没有 Node 时，用 `\{\{[^}]+\}\}` 广谱替换并扫描。字段写法见共享 [示例](../../_shared/assets/document-themes/blueprint.example.json)：`NAV_ITEMS` 中每个 `<a href="#id">` 必须对应 `DOCUMENT_SECTIONS` 中同 `id` 的 `<section>`。
 
 ## 分层阅读
 
@@ -36,4 +36,4 @@ DDL／伪代码、完整字段矩阵、证据明细、库或客户端参数、�
 
 交付实际文件链接、关键决定、准备状态及未验证项，不在对话粘贴长篇正文替代文件。其他阅读者或工具可直接读 HTML 的语义正文、表格、锚点和契约来源，不要求人为再转 Markdown，也不指定后续使用方式。
 
-更新时修改当前 HTML 正本；若使用生成器，则修改其源并重建，明确源／产物关系，避免手工同步两套正文。用户指定其他格式或项目有既有正本约定时沿用，明确哪份内容有效。
+更新时修改当前 HTML 正本；若使用生成器，则修改其源并重建，明确源／产物关系，避免手工同步两套正文。产物固定为 HTML：只有用户在本次对话中明确要求 Markdown 时才按其要求产出并标明非默认产物；既有正本为 Markdown 时，把当前有效设计完整写入 `spec.html` 并说明其为唯一正本，不维护两份内容。

@@ -1,6 +1,6 @@
 # HTML PRD 交付
 
-目标是让人容易理解需求，同时保留架构与实施所需的完整依据。正式默认交付 HTML 文件，Markdown 参考结构仅用于检查信息完整性。
+目标是让人容易理解需求，同时保留架构与实施所需的完整依据。正式产物固定为 HTML 文件，Markdown 参考结构仅用于检查信息完整性。
 
 ## 默认视觉风格
 
@@ -8,7 +8,7 @@
 
 ## 生成与校验
 
-生成时优先调用共享渲染器，不自行写占位符替换：`node <skill-dir>/../_shared/scripts/render-blueprint.mjs --data <字段.json> --out <prd.html>`。JSON 的键必须与模板中的 `{{...}}` 一致；交付前运行 `--check <prd.html> --expect-h1 "<正文标题>"`，残留占位符或 `<h1>` 不一致即未通过。没有 Node 时，用 `\{\{[^}]+\}\}` 广谱替换并扫描。
+生成时优先调用共享渲染器，不自行写占位符替换：`node <skill-dir>/../_shared/scripts/render-blueprint.mjs --data <字段.json> --out <prd.html>`。JSON 的键必须与模板中的 `{{...}}` 一致；交付前运行 `--check <prd.html> --expect-h1 "<正文标题>"`，残留占位符或 `<h1>` 不一致即未通过。没有 Node 时，用 `\{\{[^}]+\}\}` 广谱替换并扫描。字段写法见 [示例](../../_shared/assets/document-themes/blueprint.example.json)：`NAV_ITEMS` 中每个 `<a href="#id">` 必须对应 `DOCUMENT_SECTIONS` 中同 `id` 的 `<section>`；正文可直接使用母版已有的 `doc-section`、`section-heading`、`table-wrap`、`info-card`、`notice`、`acceptance-card`、`diagram-flow` 等组件，不新造样式。
 
 ## 阅读结构
 
@@ -28,4 +28,4 @@
 
 有浏览器／渲染工具时打开实际 HTML，检查桌面与窄屏下的导航、锚点、表格、折叠和打印可读性；与需求核对内容未丢失。没有工具时至少静态核对结构、链接及正文完整性，并明确视觉未验证。
 
-交付链接及摘要。后续变更直接更新这份 HTML；生成工具有独立源时说明源与构建关系，不手工维护两套不同内容。用户明确要求 Markdown 或既有正本为其他格式时遵循其要求，说明哪个版本是当前依据。
+交付链接及摘要。后续变更直接更新这份 HTML；生成工具有独立源时说明源与构建关系，不手工维护两套不同内容。产物固定为 HTML：用户在本次对话中明确要求 Markdown 时才按其要求产出并说明其非默认产物；既有正本为 Markdown 时，更新内容写入 `prd.html` 并说明其为当前依据，不继续维护 Markdown。
