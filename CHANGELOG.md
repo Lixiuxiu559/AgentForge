@@ -14,9 +14,9 @@
 
 ## [Unreleased]
 
-### Added
+### Changed
 
-- 
+- `architecture-design` 补充正文自查与前后端正反例：保留公开契约和必要的已有入口，不写死内部实现；必要的复杂逻辑以伪代码放入折叠附录（[#4](https://github.com/Lixiuxiu559/AgentForge/issues/4)）。
 
 ---
 
