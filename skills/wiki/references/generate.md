@@ -88,7 +88,9 @@ node <技能目录>/scripts/wiki.mjs scan [--root <项目根>] [--wiki docs/wiki
 
 每页按 `assets/pages/` 对应模板和 `writing.md` 编写：读该页 `sources` 的实际代码，追入口和调用方，写结论并就近链接源码。
 
-宿主支持子 Agent 时可并行，每个子 Agent 只写自己的页面。派发时传入项目根与 wiki 目录的绝对路径、页面的 catalog 条目、相邻页面的标题与路径、`language`，以及模板和 `writing.md` 的绝对路径。大仓库可以分批，未生成的页面标 `status: "planned"`。
+仅在承担主协调职责或明确受托派发时，才可使用宿主的子 Agent 能力并行生成页面。受派单生成单页时只写该页，复用同基线有效证据，回报实际修改、验证结果与缺口，不再派发或接管全局收尾。
+
+派发时传入项目根与 wiki 目录的绝对路径、页面的 catalog 条目、相邻页面的标题与路径、`language`，以及模板和 `writing.md` 的绝对路径。大仓库可以分批，未生成的页面标 `status: "planned"`。
 
 ## 5. 收尾
 

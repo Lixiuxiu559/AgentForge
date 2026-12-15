@@ -30,6 +30,8 @@ flowchart LR
 
 `scan` 只读输出文件清单、编程语言分布、入口候选、目录体量与语言建议；语言信号按类别最多抽样 200 个文件。`check` 要求 wiki 目录存在 `catalog.json`，没有时以退出码 2 报错。
 
+只有主协调者或明确受托的协调者才派发页面任务。收到单页任务时复用同基线有效证据，只写该页、核实来源并回报，不再拆单或接管整库收尾，见[逐页生成](../../../skills/wiki/references/generate.md#4-逐页生成)。
+
 ### catalog.json
 
 字段白名单：`version`（必须为 2）、`title`、`language`、`pathLanguage`、`pages`；每页 `id`、`title`、`path`、`summary`、`sources`、`children`、`status`（只允许 `planned`）。未知字段、非法版本、重复 id、非 Markdown 路径都会以退出码 2 报错（[parseCatalog](../../../skills/wiki/scripts/catalog.mjs#L20)）。

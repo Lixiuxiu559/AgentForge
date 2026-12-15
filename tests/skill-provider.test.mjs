@@ -33,7 +33,7 @@ test('skills-only host discovers all fourteen skills and preserves invocation po
     assert.equal(skill.path, join(expectedDir, 'SKILL.md'))
     assert.deepEqual(skill.invocation, candidate.invocation)
     assert.match(skill.content, /^# /)
-    for (const [, reference] of skill.content.matchAll(/`(references\/[A-Za-z0-9._-]+)`/g)) {
+    for (const [, reference] of skill.content.matchAll(/(?:`|\]\()(references\/[A-Za-z0-9._-]+)[`)]/g)) {
       assert.ok((await readFile(join(skill.resourceBase.path, reference), 'utf8')).length)
     }
   }

@@ -15,7 +15,7 @@ user-invocable: true
 | 更新 | 读受影响页面全文和实际代码 diff，按 `references/writing.md` 的“修订”改原文，目录变化同步 catalog，最后 `check` |
 | 检查 | `check`，命令与结果见 `references/tools.md` |
 
-写作规则在 `references/writing.md`：以代码为准、关键结论附源码行号、语言统一、修订而非追加。派发子 Agent 时必须传入 `language`。
+按 `references/writing.md` 统一语言，关键结论附源码行号。主协调者或明确受托协调者在授权范围内派发页面任务时须传 `language`。普通执行者复用同基线有效证据，只完成分配的页面或检查并回传，不拆单、再派发或越级询问。
 
 `check` 只做机械检查，通过不证明正文正确。Wiki 任务只改文档，不改代码、不部署、不读凭据；其他技能不调度本技能。
 

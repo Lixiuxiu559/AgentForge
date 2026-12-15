@@ -42,7 +42,7 @@
 
 ### 把功能做完，也把验证说清楚
 
-明确目标后，Agent 评估影响、拆分任务、实现代码并运行适用的检查。独立任务可借助宿主的子 Agent 并行推进，最后统一集成，说明改了什么、如何验证、还缺什么。
+生产页面的文案、局部样式等明确低风险的单点改动，直接修改并做必要检查。修改已有离线原型的文案或样式仍用 `prototype`，只调整、核对受影响的部分。跨模块、跨端、需要协调依赖、明确要求编排或风险较高时，用 `implementation-workflow` 组织实施与集成，按风险选择验证和审计。即使只改一个文件，权限判断也要验证允许与拒绝路径。完成后简报改动、验证结果和剩余风险。
 
 ```text
 用 implementation-workflow 给这个项目增加 CSV 导出，沿用现有权限和筛选规则，
@@ -51,7 +51,9 @@
 
 ### 让修复建立在原因和证据上
 
-从具体症状出发，复现问题、追踪调用链、验证根因。`bug-debugging` 先展示证据和修复方案，等你同意后再实施，随后回归原始场景。
+只要求诊断时，`bug-debugging` 保持只读。要修复具体故障时，它默认先展示原因、证据、方案、影响和验证办法，等你确认后再改，并回归原始场景。已有具体批准，或你事先明确允许在限定范围内自动做可逆低风险修复时，证据充分且未越界就直接执行。
+
+“帮我修好”、委派、沉默、只给文件路径或仅同意加诊断日志，都不代表批准修复。方案或范围实质变化、风险升级，或涉及公共契约、迁移、权限、外部写操作时，需单独核对授权。
 
 ```text
 用 bug-debugging 排查这个请求偶尔超时的问题，先给出原因、证据和修复方案。
@@ -59,7 +61,7 @@
 
 ### 在提交前，多看一遍关键问题
 
-`diff-review` 分别检查正确性、仓库规范和需求实现。需要进一步判断时，可以审计复杂度与覆盖率风险，或用项目已有的突变测试工具检查测试是否能发现逻辑错误。
+`diff-review` 默认分别检查正确性、仓库规范和需求实现。只审正确性时，不额外查找规范和需求。缺少需求时，仅需求实现一项标为未评估。需要进一步判断时，可以审计复杂度与覆盖率风险，或用项目已有的突变测试工具检查测试能否发现逻辑错误。
 
 ```text
 用 diff-review 评审当前改动，分别报告正确性、规范和需求实现的问题。
@@ -71,7 +73,7 @@
 
 *能力组合示意，并非宿主实录。按任务选择技能，不要求跑完整条流程。[查看静态图](docs/assets/workflow.zh-CN.png)。*
 
-需要先理清需求时，用 `pm` 整理 PRD；需要看页面或比较技术路线时，用 `prototype`、`architecture-design` 产出可阅读的 HTML。需求已经明确，也可以直接进入实施。
+需要正式 PRD、页面原型、技术方案或测试用例设计时，分别用 `pm`、`prototype`、`architecture-design`、`test-design` 交付 HTML。按已定需求实施或补测试时，不自动补这些文档。
 
 ## 开始使用
 
@@ -111,11 +113,11 @@ dsh plugin --profile web add github:Lixiuxiu559/AgentForge
 |---|---|---|
 | 建立与维护项目知识 | [`wiki`](skills/wiki/SKILL.md) | 开发者和 Agent 共用的项目 Wiki：目录导航、架构与模块说明、源码来源、按变更更新 |
 | 压力测试计划与决策 | [`grilling`](skills/grilling/SKILL.md) | 先查事实、逐题追问、每题给出推荐，由你决定并确认共识 |
-| 实现功能 | [`implementation-workflow`](skills/implementation-workflow/SKILL.md) | 任务拆分、代码实现、集成验证与交付说明 |
-| 排查并修复 Bug | [`bug-debugging`](skills/bug-debugging/SKILL.md) | 复现与根因证据、待确认方案、获批后的修复与回归 |
-| 提交前评审 | [`diff-review`](skills/diff-review/SKILL.md) | 正确性、规范、需求三条轴各自的评审结果 |
+| 协调跨模块或高风险实施 | [`implementation-workflow`](skills/implementation-workflow/SKILL.md) | 按需拆分与集成，按风险验证，简报改动和未解决项 |
+| 排查并修复 Bug | [`bug-debugging`](skills/bug-debugging/SKILL.md) | 根因证据、方案与回归验证。默认先确认，可复用明确的限定授权 |
+| 提交前评审 | [`diff-review`](skills/diff-review/SKILL.md) | 正确性、规范、需求三轴独立结论，或仅指定轴的结果 |
 | 调查代码与技术问题 | [`research`](skills/research/SKILL.md) | 多步取证、交叉验证后给出有证据的结论 |
-| 把想法变成可评审的设计 | [`pm`](skills/pm/SKILL.md) · [`prototype`](skills/prototype/SKILL.md) · [`architecture-design`](skills/architecture-design/SKILL.md) | PRD、页面原型、技术设计，默认交付 HTML |
+| 把想法变成可评审的设计 | [`pm`](skills/pm/SKILL.md) · [`prototype`](skills/prototype/SKILL.md) · [`architecture-design`](skills/architecture-design/SKILL.md) | HTML 形式的 PRD、页面原型或技术设计 |
 | 检查测试保护 | [`test-design`](skills/test-design/SKILL.md) · [`mutation-testing`](skills/mutation-testing/SKILL.md) | 业务场景与断言缺口，或已有突变工具的审计结果 |
 | 判断修改风险与重构机会 | [`complexity-audit`](skills/complexity-audit/SKILL.md) · [`architecture-scout`](skills/architecture-scout/SKILL.md) | 复杂度与覆盖率风险，或有依据的架构候选；架构调查由你主动发起 |
 | 为开发准备独立工作目录 | [`worktree`](skills/worktree/SKILL.md) | 创建或安全移除 Git worktree，保留分支 |
@@ -130,7 +132,9 @@ dsh plugin --profile web add github:Lixiuxiu559/AgentForge
 
 技能以 Markdown 维护，共用一份方法与参考资料。包内 JavaScript 零 dependencies，无必需 MCP 服务；模型、工具和执行权限由你使用的宿主提供。脚本使用 Node.js，Git 操作需要 Git。
 
-并行执行取决于宿主是否提供通用子 Agent 能力；不可用时串行处理。审计复用项目已有工具，数据或工具不足时明确说明限制。评审与审计技能只报告问题，是否修复由后续任务决定。
+按目标、改动范围和风险选择技能，无需外部编排器。宿主没有通用子 Agent 能力时可独立串行完成。普通执行者复用同基线有效证据，只完成分内任务、必要验证和结果回传，不再拆单或重复全量评审。明确受托协调时，可在指定范围和宿主权限内组织后续任务。派单不扩大操作授权。
+
+评审与审计只报告问题，修复另按授权处理。审计复用项目已有工具，数据或工具不足时明确说明限制。
 
 ## 参与开发
 
