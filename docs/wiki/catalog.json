@@ -40,7 +40,7 @@
       "id": "skills-overview",
       "title": "技能套件与分工",
       "path": "modules/skills-overview.md",
-      "summary": "列出十四个技能的分组、适用场景与调用策略，说明技能之间不互相调度；不展开单个技能的执行步骤。",
+      "summary": "说明十四个技能的适用场景、调用策略与按需协作方式，不展开单个技能的执行步骤。",
       "sources": [
         "skills/grilling/SKILL.md",
         "skills/pm/SKILL.md",
@@ -81,8 +81,11 @@
       "summary": "说明 implementation-workflow、bug-debugging、diff-review、complexity-audit、mutation-testing、worktree 的角色、触发条件与边界；不包含需求定义与项目知识维护。",
       "sources": [
         "skills/implementation-workflow/SKILL.md",
+        "skills/implementation-workflow/references/quality-gates.md",
         "skills/bug-debugging/SKILL.md",
+        "skills/bug-debugging/references/proposal-and-handoff.md",
         "skills/diff-review/SKILL.md",
+        "skills/diff-review/references/verification.md",
         "skills/complexity-audit/SKILL.md",
         "skills/complexity-audit/scripts/crap.cjs",
         "skills/mutation-testing/SKILL.md",

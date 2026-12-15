@@ -39,7 +39,7 @@ node tools/doctor.mjs       # 清单、技能与 DSH 适配校验
 
 ### 技能
 
-- [技能套件与分工](modules/skills-overview.md)：列出十四个技能的分组、适用场景与调用策略，说明技能之间不互相调度；不展开单个技能的执行步骤。
+- [技能套件与分工](modules/skills-overview.md)：说明十四个技能的适用场景、调用策略与按需协作方式，不展开单个技能的执行步骤。
 - [需求与设计技能](modules/design-skills.md)：说明 grilling、pm、prototype、architecture-design、architecture-scout、research、test-design 的交付物、输入与边界；不涉及实施、评审与质量审计。
 - [实施、评审与审计技能](modules/implementation-skills.md)：说明 implementation-workflow、bug-debugging、diff-review、complexity-audit、mutation-testing、worktree 的角色、触发条件与边界；不包含需求定义与项目知识维护。
 - [Wiki 技能](modules/wiki-skill.md)：说明 wiki 技能的 scan、catalog 目录、逐页生成与 check 判定规则及脚本边界；不重复技能内的写作规范与模板正文。

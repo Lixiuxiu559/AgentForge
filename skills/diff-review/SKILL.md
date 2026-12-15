@@ -1,10 +1,14 @@
 ---
 name: diff-review
-description: 三轴代码评审。沿 Correctness（有 bug 吗）、Standards（符合本仓库文档化的编码规范吗）、Spec（忠实实现原始需求吗）三条轴评审一个 diff，各轴独立报告、不合并、不重排。当用户要求评审改动、做提交前审查、找 bug、检查是否符合编码规范、或检查是否实现了原始需求时使用。
+description: 三轴代码评审。评审具体改动或做提交前审查时，按 Correctness（缺陷）、Standards（仓库文档化的编码规范）、Spec（原始需求）独立报告，不合并、不重排。不用于具体故障排查（bug-debugging）、报错问答、无改动的全仓找 bug 或用例设计。
 user-invocable: true
 ---
 
 # 三轴代码评审
+
+普通评审按三轴独立执行，只报告，不改代码。用户明确只审一轴或外部协调者指定单轴时，只收集该轴所需材料、执行并返回该轴结果，不扩成三轴。
+
+已派单时遵守受托范围，不二次派发、重复全量评审或越过协调者重问。复用调用方固定的评审对象和同基线有效证据，材料冲突及时回报。基线、代码或输入变化时说明影响并重验相关结论。
 
 ## 三条轴
 
@@ -21,6 +25,8 @@ user-invocable: true
 ## 流程
 
 ### 1. 钉住基线
+
+已有固定基线时先核对并复用，缺少时按下列命令确定。只在评审范围包含 Spec 且缺少需求来源时查找需求线索。
 
 ```bash
 git rev-parse <固定点>                    # 失败就停下报告，不要继续
@@ -42,9 +48,9 @@ git log <固定点>..HEAD --oneline          # Spec 轴找需求线索
 
 **Spec**：按可靠性顺序找原始需求——① 调用方传入的路径 ② commit message 里的需求线索（`#123`、`Closes #45`）③ Glob 搜 `**/prd/**`、`**/specs/**`、`docs/**` 下与分支名或功能名匹配的文件。
 
-**找不到就如实降级**，让 Spec 轴报告"无 spec 可用"。不要从代码反推需求、不要发明验收标准。
+正式需求文档直接读取语义正文、表格和引用，无需 Markdown 副本。找不到需求时仅 Spec 轴报告“无 spec 可用”，普通评审仍完成 Correctness 和 Standards。不要从代码反推需求或发明验收标准。
 
-### 3. 执行三条轴
+### 3. 独立执行评审范围内的轴
 
 **Correctness**：按 `references/correctness-checks.md` 的清单逐类对照 diff。每条必须给出**触发路径**（什么输入、什么时序、什么状态导致什么后果）——说不出触发路径的怀疑不要报。
 
@@ -52,7 +58,7 @@ git log <固定点>..HEAD --oneline          # Spec 轴找需求线索
 
 **Spec**：找三类——spec 要求但缺失或只做了一半的、diff 里做了但 spec 没要求的（scope creep）、看起来实现了但实现方式可疑的。每条引 spec 原句。
 
-**三轴互不参考结论**。有通用子 agent 工具时按 `references/verification.md` 派发独立轴，可并行；结构判据未命中、或只有一条轴有实质材料时单遍串行（判据见同一文件），无派发能力时串行并说明。
+**三轴互不参考结论**。主 Agent 仅在命中 `references/verification.md` 的结构判据、至少两轴有实质材料、规模未否决且有派发能力时派发独立轴。其余情形按范围串行执行。独立使用且无派发能力时说明未隔离上下文。
 
 ### 4. 输出
 
@@ -66,3 +72,4 @@ git log <固定点>..HEAD --oneline          # Spec 轴找需求线索
 - `references/standards-baseline.md` —— Standards 轴的仓库规范 + 12 条 Fowler smell 基线
 - `references/verification.md` —— 三轴执行细节、并行策略、能力边界
 - `references/report-format.md` —— 输出模板
+- `references/evaluation-cases.md` —— 评审范围、证据与降级的可复核正反例

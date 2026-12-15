@@ -44,7 +44,7 @@ verify the source references, and run check when done.
 
 ### Deliver features with clear validation
 
-With a clear goal, the agent assesses the impact, breaks down the work, implements changes and runs relevant checks. Independent tasks can use the host's sub-agent capability to run in parallel. The agent then integrates the work and explains what changed, how it was validated and what remains.
+For copy edits, local styling or a clearly low-risk change in one place, the agent makes the change and runs the relevant checks. Use `implementation-workflow` for changes across modules or clients, dependencies that need coordination, explicit orchestration requests or high-risk work. It coordinates integration and selects checks and audits by risk. Even a permission change in one file needs checks for both allowed and denied actions. The summary covers changes, actual results and remaining risks.
 
 ```text
 Use implementation-workflow to add CSV export to this project. Follow the existing
@@ -53,7 +53,9 @@ permission and filtering rules, add necessary tests, and report changes and vali
 
 ### Base fixes on causes and evidence
 
-Start with a specific symptom, reproduce it, trace the code paths and validate the root cause. `bug-debugging` presents evidence and a repair proposal, waits for your approval, then implements the fix and checks the original scenario.
+Diagnosis alone is read-only. For a specific failure, `bug-debugging` normally presents the cause, evidence, proposed fix, impact and verification plan, waits for approval, then implements the fix and retests the original scenario. With sufficient evidence, the agent can proceed within an approved plan or your explicit advance authorization for reversible, low-risk fixes within a defined scope.
+
+The agent does not infer approval from “fix it,” an assignment, silence, a file path alone or permission to add diagnostic logs. The agent checks authorization separately for material changes to the plan or scope, increased risk, public contracts, migrations, permissions and writes to external systems.
 
 ```text
 Use bug-debugging to investigate this intermittent request timeout.
@@ -62,7 +64,7 @@ First explain the cause, evidence and proposed fix.
 
 ### Review the important questions before committing
 
-`diff-review` checks correctness, repository standards and requirements separately. When you need more evidence, audit complexity and coverage risks, or use the project's existing mutation-testing tools to assess whether tests catch logic errors.
+`diff-review` checks correctness, repository standards and requirements separately. You can explicitly limit a review to one of those areas. For more evidence, audit complexity and coverage risks, or use the project's existing mutation-testing tools to assess whether tests catch logic errors.
 
 ```text
 Use diff-review to review the current changes. Report correctness,
@@ -75,7 +77,7 @@ standards and requirements findings separately.
 
 *This illustrates capabilities; it is not a host recording. Choose the skills your task needs. Running the entire sequence is optional. [View the still image](docs/assets/workflow.en.png).*
 
-Use `pm` to clarify requirements, or `prototype` and `architecture-design` to explore pages and technical approaches in readable HTML. If the requirements are already clear, you can go straight to implementation.
+For a formal PRD, page prototype, technical design or test case design, use `pm`, `prototype`, `architecture-design` or `test-design` respectively. These skills deliver HTML. Implementing agreed requirements or adding tests does not automatically start these workflows.
 
 ## Get started
 
@@ -115,11 +117,11 @@ Restart the corresponding profile after installation. See [Installation and upda
 |---|---|---|
 | Build and maintain project knowledge | [`wiki`](skills/wiki/SKILL.md) | A Project Wiki for developers and agents: navigation, architecture and module guides, source references and updates based on code changes |
 | Pressure-test a plan or decision | [`grilling`](skills/grilling/SKILL.md) | Check facts, ask one question at a time with a recommendation, and let you decide and confirm agreement |
-| Implement a feature | [`implementation-workflow`](skills/implementation-workflow/SKILL.md) | Task breakdown, code changes, integration checks and a delivery report |
-| Diagnose and fix a bug | [`bug-debugging`](skills/bug-debugging/SKILL.md) | Reproduction and root-cause evidence, a proposal for approval, then an approved fix and regression checks |
-| Review changes before committing | [`diff-review`](skills/diff-review/SKILL.md) | Separate findings for correctness, standards and requirements |
+| Coordinate work across modules or manage high-risk changes | [`implementation-workflow`](skills/implementation-workflow/SKILL.md) | Task breakdown and integration as needed, checks based on risk and a concise summary |
+| Diagnose and fix a bug | [`bug-debugging`](skills/bug-debugging/SKILL.md) | Root-cause evidence, a proposed fix and regression checks. Approval comes first unless existing authorization covers the fix |
+| Review changes before committing | [`diff-review`](skills/diff-review/SKILL.md) | Separate findings for correctness, standards and requirements, or just the requested area |
 | Investigate code or technical questions | [`research`](skills/research/SKILL.md) | Evidence-based conclusions from multi-step investigation and cross-checking |
-| Turn an idea into a reviewable design | [`pm`](skills/pm/SKILL.md) · [`prototype`](skills/prototype/SKILL.md) · [`architecture-design`](skills/architecture-design/SKILL.md) | A PRD, page prototype or technical design, delivered as HTML by default |
+| Turn an idea into a reviewable design | [`pm`](skills/pm/SKILL.md) · [`prototype`](skills/prototype/SKILL.md) · [`architecture-design`](skills/architecture-design/SKILL.md) | A PRD, page prototype or technical design, delivered as HTML |
 | Assess test protection | [`test-design`](skills/test-design/SKILL.md) · [`mutation-testing`](skills/mutation-testing/SKILL.md) | Gaps in business scenarios and assertions, or an audit using existing mutation-testing tools |
 | Assess change risk and refactoring opportunities | [`complexity-audit`](skills/complexity-audit/SKILL.md) · [`architecture-scout`](skills/architecture-scout/SKILL.md) | Complexity and coverage risks, or evidence-based architecture candidates; architecture investigation requires an explicit user request |
 | Prepare a separate development directory | [`worktree`](skills/worktree/SKILL.md) | Create or safely remove a Git worktree while preserving the branch |
@@ -135,7 +137,9 @@ recommendation for each, and wait for my answer before continuing.
 
 Skills are maintained in Markdown and share one source of methods and references. The bundled JavaScript has zero dependencies, and no MCP service is required. Your host provides the model, tools and execution permissions. Scripts use Node.js; Git operations require Git.
 
-Parallel execution depends on the host's generic sub-agent capability; otherwise, work proceeds sequentially. Audits reuse the project's existing tools and report limitations when tools or data are missing. Review and audit skills report findings; fixing them is a separate task.
+Choose skills by goal, scope and risk. Each works independently without an external orchestrator. If the host cannot delegate, the agent works sequentially. An agent assigned by an external coordinator reuses valid evidence from the same baseline, completes only the assigned work and necessary checks, then returns the results without delegating again or repeating a full review.
+
+Reviews and audits only report findings. Fixes require appropriate authorization. Audits reuse the project's existing tools and disclose limitations when tools or data are missing.
 
 ## Contribute
 
