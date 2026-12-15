@@ -85,6 +85,8 @@
         "skills/bug-debugging/SKILL.md",
         "skills/bug-debugging/references/proposal-and-handoff.md",
         "skills/diff-review/SKILL.md",
+        "skills/diff-review/references/fixed-point-and-scope.md",
+        "skills/diff-review/references/report-format.md",
         "skills/diff-review/references/verification.md",
         "skills/complexity-audit/SKILL.md",
         "skills/complexity-audit/scripts/crap.cjs",

@@ -17,29 +17,31 @@
 
 ### implementation-workflow 按需编排与风险验证
 
-常规文案、局部样式和明确低风险的单点工作直接做必要检查。需要编排时，先确定依赖与风险，再决定是否拆分、派发或并行。无编排器也可独立实施，缺派发工具时自行完成并说明。只需简报实际改动、验证结果和剩余风险，见[执行边界](../../../skills/implementation-workflow/SKILL.md#独立使用与已派单执行)。
+生产页面改文案、调局部样式等明确低风险的单点工作直接做必要检查。修改已有离线原型仍用 [prototype](design-skills.md#prototype围绕问题探索或细化页面)。需要编排时，先确定依赖与风险，再决定是否拆分、派发或并行。无编排器也可独立实施，缺派发工具时自行完成并说明。只需简报实际改动、验证结果和剩余风险，见[执行边界](../../../skills/implementation-workflow/SKILL.md#独立使用与已派单执行)。
 
 | 约束 | 行为 |
 |---|---|
 | 任务拆分 | 一个任务一个可验收结果；同一文件只由一个并行任务负责 |
 | 共享契约 | 公共接口、数据模型、类型先确定，再并行实现使用方 |
 | 风险验证 | 权限、金额、状态机、公共契约和迁移即使只改一个文件也按对应风险验证。仅按风险或专项要求选择评审与审计，简记相关跳过或降级原因，见[质量门](../../../skills/implementation-workflow/references/quality-gates.md#质量门决策) |
-| 失败归属 | 子任务内部错误 → 重派原任务；集成冲突 → 主 Agent 修复；测试或环境问题 → 标为环境阻塞 |
+| 失败归属 | 子任务内部错误交原实施者，集成冲突由主 Agent 解决，分别说明代码失败与环境阻塞 |
 | Bug 请求 | 先核实具体症状与修复授权。已有编排时获准后回原流程，不递归重启 |
 
-按已定需求实施不补跑上游流程，缺用例时在任务内补足。已派单的执行者复用范围、决策、验收和同基线有效证据与批准，只补缺口并回报，不再次拆单、递归派发、重复全量评审或越级重问。基线、代码或输入改变后重验受影响项，区分自测与独立验收。
+按已定需求实施不补跑上游流程，缺用例时在任务内补足。普通执行者只完成派单、验证并回报，不拆单或重复全量评审。明确受托协调者可在指定范围和宿主权限内组织后续任务。两者都复用有效证据和批准，不扩大授权或越级询问。基线、代码或输入改变后重验受影响项，区分自测与独立验收。
 
 ### bug-debugging 的证据与修复授权
 
-从具体症状建立复现或可核对的观测，通过实验区分根因是已验证、有证据支持还是未确定。纯诊断只读。默认展示原因、证据、方案、影响和验证办法，等用户确认。已获具体批准，或用户事先明确授权在限定范围内自动做可逆低风险修复时，证据充分且未越界就说明依据与范围，直接实施并回归原场景，见[执行边界](../../../skills/bug-debugging/SKILL.md#执行边界)。
+从具体症状建立复现或可核对的观测，通过实验区分根因是已验证、有证据支持还是未确定。纯诊断只读。默认展示原因、证据、方案、影响和验证办法，等用户确认。已获具体批准，或用户事先明确授权在限定范围内自动做可逆低风险修复时，证据充分且未越界就说明依据与范围，直接实施并回归原场景，见[修复授权](../../../skills/bug-debugging/SKILL.md#核对修复授权)。
 
 “帮我修好”、委派、沉默、仅给文件路径但未限定行为或方案、仅同意加诊断日志，都不能代替修复批准。范围变化、风险升级或涉及公共契约、迁移、权限、外部写操作时单独核对授权。缺少调试或实施技能时仍保留相同的确认与验证边界，见[批准与交接](../../../skills/bug-debugging/references/proposal-and-handoff.md#什么算批准)。
 
-取证可用隔离副本，不把实验补丁应用到用户工作区。原始场景回归仍须实际验证，[执行者自测](../../../skills/bug-debugging/SKILL.md#6-验证清理与交付)不能替代独立验收。
+简单复现不必加载复杂复现、插桩与交接示例。取证可用隔离副本，不把实验补丁应用到用户工作区。修复后仍要重跑原始场景，[执行者自测](../../../skills/bug-debugging/SKILL.md#修复与回归)不能替代独立验收。
 
 ### diff-review：三轴各自成立
 
-先固定评审对象，包括基线、工作区改动与未跟踪文件。普通评审中的 Correctness、Standards、Spec 各自取证，互不参考结论，不合并排名。用户明确只审一轴或被派单审单轴时，只返回指定轴和相关限制。调用方材料冲突要回报，代码变化后重验受影响结论，见[评审范围](../../../skills/diff-review/SKILL.md#三轴代码评审)。
+先定评审轴，再固定基线、工作区与未跟踪文件，只取所选轴的材料。遇到范围疑问时查[对应小节](../../../skills/diff-review/references/fixed-point-and-scope.md)。普通评审中的 Correctness、Standards、Spec 各自取证，互不参考结论，按[报告模板](../../../skills/diff-review/references/report-format.md)分别汇总。材料冲突要回报，代码变化后重验受影响结论。
+
+单审 Correctness 不额外查仓库规范和需求，也不读派发规则。只有评审包含 Spec 且没有明确需求时，才[从提交说明找需求线索](../../../skills/diff-review/SKILL.md#按选中的轴取证)。三轴派发的历史统计仅在其他条件已满足时用于判断单文件改动是否过小。
 
 [分轴派发](../../../skills/diff-review/references/verification.md#派发)同时要求命中结构判据、规模未否决、至少两轴有实质材料且能派发。否则串行，无法隔离上下文时如实说明。缺少 spec 只降级 Spec，仍要完成 Correctness 和 Standards，缺规范文档时仍可检查 smell 基线。
 
@@ -90,6 +92,8 @@ CRAP(m) = complexity(m)² × (1 - coverage(m))³ + complexity(m)
 - [skills/bug-debugging/SKILL.md](../../../skills/bug-debugging/SKILL.md)
 - [skills/bug-debugging/references/proposal-and-handoff.md](../../../skills/bug-debugging/references/proposal-and-handoff.md)
 - [skills/diff-review/SKILL.md](../../../skills/diff-review/SKILL.md)
+- [skills/diff-review/references/fixed-point-and-scope.md](../../../skills/diff-review/references/fixed-point-and-scope.md)
+- [skills/diff-review/references/report-format.md](../../../skills/diff-review/references/report-format.md)
 - [skills/diff-review/references/verification.md](../../../skills/diff-review/references/verification.md)
 - [skills/complexity-audit/SKILL.md](../../../skills/complexity-audit/SKILL.md)
 - [skills/complexity-audit/scripts/crap.cjs](../../../skills/complexity-audit/scripts/crap.cjs)

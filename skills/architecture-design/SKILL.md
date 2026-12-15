@@ -58,7 +58,7 @@ user-invocable: true
 
 ## 6. HTML 交付与修订
 
-按 [HTML 设计文档](references/html-delivery.md) 生成实际的 `spec.html`（产物固定为 HTML，不生成 Markdown 正本或副本），按 [读者与写法](references/readability.md) 分层组织，完整保留方案、可见图示、适用范围和开放问题；专题较多时由统一入口导航，不重复维护 Markdown 正本。正式候选材料同样用 HTML，状态保持待决定；对话只给链接和关键摘要。
+按 [HTML 设计文档](references/html-delivery.md) 生成实际的 `spec.html`（产物固定为 HTML，不生成 Markdown 正本或副本），按 [读者与写法](references/readability.md) 分层组织，完整保留方案、可见图示、适用范围和开放问题。专题较多时由统一入口导航。正式候选材料同样用 HTML，状态保持待决定；对话只给链接和关键摘要。
 
 默认视觉母版为从当前 `SKILL.md` 所在目录解析的 `../_shared/assets/document-themes/blueprint.html`。生成时读取并沿用其中的蓝图内联样式与文档骨架，直接写入本次内容，不每次重新设计主题；用户另有风格要求时优先。生成与校验使用 `../_shared/scripts/render-blueprint.mjs`，交付前运行 `--check`；残留占位符或正文标题不一致视为未通过。
 

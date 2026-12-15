@@ -23,7 +23,7 @@ dsh-model-invocable: false
 
 ## 委派
 
-在用户明确要求的调查中，主 Agent 需要独立上下文时才用宿主通用子 agent 工具派发。传入目标项目绝对路径、范围与基线、约束、技能资源绝对路径和交付要求，资源不可读时附必要方法。仅任务和文件、工具产物互不冲突时并行，无派发能力时自行执行并说明。
+主 Agent 需要独立上下文时才用宿主通用子 agent 工具派发。传入目标项目绝对路径、范围与基线、约束、技能资源绝对路径和交付要求，资源不可读时附必要方法。仅任务和文件、工具产物互不冲突时并行，无派发能力时自行执行并说明。
 
 已派单的调查者只核实受托问题，回传证据、反证、完成状态与未验证项。不扩为全仓扫描，不二次拆单、递归派发或越过协调者重问。复用同基线有效证据，只补缺口，变化后重验受影响项。下文的调查分工与报告交付由主 Agent 负责。
 
@@ -72,11 +72,3 @@ dsh-model-invocable: false
 评估不应只奖励“找到几个候选”。必须能正确回答“现在不值得改”，也必须面对看似浅但由 ADR、兼容性或性能约束支撑的反例。测试用例与评分点见 `references/evaluation-cases.md`。
 
 产物检查：报告 HTML 已生成且 `render-blueprint.mjs --check` 通过；没有另出 Markdown 正本或副本。
-
-## References
-
-- `references/deep-module-criteria.md` —— 深/浅边界、删除测试、反证与成本判据
-- `references/research-briefs.md` —— 0–4 个调查子 agent 的调查分工和统一输出
-- `references/candidate-report.md` —— 候选报告及零候选模板
-- `references/html-delivery.md` —— HTML 阅读结构、离线要求与交付检查
-- `references/evaluation-cases.md` —— 正例、反例和验收标准

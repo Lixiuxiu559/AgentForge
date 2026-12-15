@@ -44,7 +44,7 @@ verify the source references, and run check when done.
 
 ### Deliver features with clear validation
 
-For copy edits, local styling or a clearly low-risk change in one place, the agent makes the change and runs the relevant checks. Use `implementation-workflow` for changes across modules or clients, dependencies that need coordination, explicit orchestration requests or high-risk work. It coordinates integration and selects checks and audits by risk. Even a permission change in one file needs checks for both allowed and denied actions. The summary covers changes, actual results and remaining risks.
+For low-risk changes such as editing copy or styling on a production page, the agent makes the change and checks the affected behavior. Use `prototype` for copy or style edits to an existing offline prototype. Only the affected parts need updating and checking. Use `implementation-workflow` for changes across modules or clients, dependencies that need coordination, explicit orchestration requests or high-risk work. It coordinates integration and selects checks and audits by risk. Even a permission change in one file needs checks for both allowed and denied actions. The summary covers changes, actual results and remaining risks.
 
 ```text
 Use implementation-workflow to add CSV export to this project. Follow the existing
@@ -64,7 +64,7 @@ First explain the cause, evidence and proposed fix.
 
 ### Review the important questions before committing
 
-`diff-review` checks correctness, repository standards and requirements separately. You can explicitly limit a review to one of those areas. For more evidence, audit complexity and coverage risks, or use the project's existing mutation-testing tools to assess whether tests catch logic errors.
+`diff-review` checks correctness, repository standards and requirements separately by default. A correctness-only review skips searching for standards and requirements. Missing requirements leave only the Spec assessment open. For more evidence, audit complexity and coverage risks, or use the project's existing mutation-testing tools to assess whether tests catch logic errors.
 
 ```text
 Use diff-review to review the current changes. Report correctness,
@@ -137,7 +137,7 @@ recommendation for each, and wait for my answer before continuing.
 
 Skills are maintained in Markdown and share one source of methods and references. The bundled JavaScript has zero dependencies, and no MCP service is required. Your host provides the model, tools and execution permissions. Scripts use Node.js; Git operations require Git.
 
-Choose skills by goal, scope and risk. Each works independently without an external orchestrator. If the host cannot delegate, the agent works sequentially. An agent assigned by an external coordinator reuses valid evidence from the same baseline, completes only the assigned work and necessary checks, then returns the results without delegating again or repeating a full review.
+Choose skills by goal, scope and risk. Each works independently without an external orchestrator. If the host cannot delegate, the agent works sequentially. An assigned agent reuses valid evidence from the same baseline, completes the requested work and checks, and reports back without delegating again or repeating a full review. An agent explicitly assigned to coordinate can organize further tasks within its scope and host permissions. Neither assignment grants additional authority.
 
 Reviews and audits only report findings. Fixes require appropriate authorization. Audits reuse the project's existing tools and disclose limitations when tools or data are missing.
 

@@ -1,75 +1,45 @@
 ---
 name: diff-review
-description: 三轴代码评审。评审具体改动或做提交前审查时，按 Correctness（缺陷）、Standards（仓库文档化的编码规范）、Spec（原始需求）独立报告，不合并、不重排。不用于具体故障排查（bug-debugging）、报错问答、无改动的全仓找 bug 或用例设计。
+description: 评审具体改动或做提交前审查。默认按 Correctness（缺陷）、Standards（仓库规范）、Spec（原始需求）独立报告，可指定单轴。只报告，不改代码。不用于故障排查、报错问答、无改动的全仓找 bug 或用例设计。
 user-invocable: true
 ---
 
 # 三轴代码评审
 
-普通评审按三轴独立执行，只报告，不改代码。用户明确只审一轴或外部协调者指定单轴时，只收集该轴所需材料、执行并返回该轴结果，不扩成三轴。
+## 先定评审范围
 
-已派单时遵守受托范围，不二次派发、重复全量评审或越过协调者重问。复用调用方固定的评审对象和同基线有效证据，材料冲突及时回报。基线、代码或输入变化时说明影响并重验相关结论。
+只报告，不改代码。默认独立检查三轴。用户或协调者明确只审一轴时，只取该轴材料、执行并报告该轴，跳过分轴派发判断。
 
-## 三条轴
+已派单时沿用指定范围、基线和同基线有效证据，只补缺口，不二次拆单、递归派发、重复全量评审或越级问用户。材料冲突交协调者。基线、代码或输入变化后说明影响，重验相关结论。
 
-| 轴 | 回答的问题 | 判据来源 |
-|---|---|---|
-| **Correctness** | 这段代码**有 bug 吗**？ | `references/correctness-checks.md` |
-| **Standards** | 符合**本仓库文档化的编码规范**吗？ | 仓库规范文件 + `references/standards-baseline.md` |
-| **Spec** | 忠实实现了**原始需求**吗？ | 原始 spec / 需求文档 |
+## 固定评审对象
 
-## 判据
-
-每条 finding 都要给出位置、证据和后果：Correctness 给触发路径，Standards 引仓库规则或 smell 名称与代码，Spec 引需求原句。仓库明确认可的做法不算违规；smell 仅作判断项。证据不足时不报；三轴结论分别保留。
-
-## 流程
-
-### 1. 钉住基线
-
-已有固定基线时先核对并复用，缺少时按下列命令确定。只在评审范围包含 Spec 且缺少需求来源时查找需求线索。
+核对并复用已有基线，未固定时先执行前两条，任一失败就停下报告。各轴使用同一份改动。
 
 ```bash
-git rev-parse <固定点>                    # 失败就停下报告，不要继续
-BASE=$(git merge-base <固定点> HEAD)      # 固化基线，固定点被推进也不漂移
+git rev-parse --verify <固定点>
+BASE=$(git merge-base <固定点> HEAD)
 git diff --stat "$BASE"
-git status --short                        # 找出未跟踪文件
-git log <固定点>..HEAD --oneline          # Spec 轴找需求线索
+git diff "$BASE"
+git status --short --untracked-files=all
 ```
 
-`git diff "$BASE"` 不带第二个 ref，才能包含工作区改动；未跟踪文件须单独读取。没有改动时报告“无内容可评审”。基线细节见 `references/fixed-point-and-scope.md`。
+不加第二个 ref，覆盖已提交、暂存和未暂存改动。单独读取范围内的未跟踪文件，全文按新增处理。两者都为空时按报告模板说明“无内容可评审”并结束。基线、未跟踪文件或范围有疑问时，只查 `references/fixed-point-and-scope.md` 对应小节。
 
-### 2. 收集判据
+## 按选中的轴取证
 
-**Correctness**：判据是固定检查清单，见 `references/correctness-checks.md`，不需要查找。
+先确定各轴有哪些材料，再决定执行方式。以下检查由负责该轴的评审者完成。
 
-**Standards**：找出仓库里所有说明"代码该怎么写"的文件（`CONTRIBUTING.md`、`CODING_STANDARDS.md`、`REVIEW.md`、`.editorconfig`、lint/format 配置、目录级 `CLAUDE.md`/`AGENTS.md`）。
+- **Correctness** 按 `references/correctness-checks.md` 核对 diff、相关代码与调用方。须能说明什么输入、时序或状态触发什么错误。只审该轴时不搜规范或需求，不读分轴派发规则。
+- **Standards** 按 `references/standards-baseline.md` 查适用的仓库规范和工具配置，跳过工具已强制的内容。硬性违规引文件和规则。无成文规范仍核对 smell 基线，引用名称与代码，只列为判断项，仓库明确认可的做法不报。
+- **Spec** 优先用调用方提供的原始需求，直接读正文、表格、折叠区和引用。逐项引用原句，检查缺失或部分实现、范围外改动和实现疑点。
 
-同时确认**工具已经强制了什么**（lint、格式化、类型检查）——这些一律跳过，不要重复工具的工作。
+**只有评审范围包含 Spec 且没有明确需求时**，运行 `git log <固定点>..HEAD --oneline` 找需求线索，仍缺时按分支或功能名查 `**/prd/**`、`**/specs/**`、`docs/**`。提交说明须确实表达需求才可作为依据。找不到时仅 Spec 标明“无 spec 可用”，不从实现倒推需求。普通评审仍完成另外两轴。
 
-**Spec**：按可靠性顺序找原始需求——① 调用方传入的路径 ② commit message 里的需求线索（`#123`、`Closes #45`）③ Glob 搜 `**/prd/**`、`**/specs/**`、`docs/**` 下与分支名或功能名匹配的文件。
+## 执行与报告
 
-正式需求文档直接读取语义正文、表格和引用，无需 Markdown 副本。找不到需求时仅 Spec 轴报告“无 spec 可用”，普通评审仍完成 Correctness 和 Standards。不要从代码反推需求或发明验收标准。
+独立主持三轴时，先按 `references/verification.md` 判断是否派发。仅在命中结构判据、规模未否决、至少两轴有实质材料且可派发时分轴派发。否则按上述顺序串行，无派发能力时说明未隔离上下文。各轴互不参考结论。
 
-### 3. 独立执行评审范围内的轴
+按 `references/report-format.md` 交付。普通评审用完整模板，单轴只查通用要求和本轴部分，空改动只用对应说明。每条问题给出位置、证据与后果，分轴列数量、最严重项和降级情况，不合并、不重排。未完成不能计为通过。
 
-**Correctness**：按 `references/correctness-checks.md` 的清单逐类对照 diff。每条必须给出**触发路径**（什么输入、什么时序、什么状态导致什么后果）——说不出触发路径的怀疑不要报。
-
-**Standards**：对照仓库规范找硬性违规（引规范文件 + 规则）；对照 smell 基线找判断项（引名称 + 代码片段）。
-
-**Spec**：找三类——spec 要求但缺失或只做了一半的、diff 里做了但 spec 没要求的（scope creep）、看起来实现了但实现方式可疑的。每条引 spec 原句。
-
-**三轴互不参考结论**。主 Agent 仅在命中 `references/verification.md` 的结构判据、至少两轴有实质材料、规模未否决且有派发能力时派发独立轴。其余情形按范围串行执行。独立使用且无派发能力时说明未隔离上下文。
-
-### 4. 输出
-
-按 `references/report-format.md` 分轴报告 finding、数量和各轴最严重项，标注缺少 spec、规范或独立上下文等降级；不合并三轴排名。
-
-## References
-
-- `references/why-separate-axes.md` —— 为什么三条轴不能合并
-- `references/fixed-point-and-scope.md` —— 基线算法、工作区改动、未跟踪文件
-- `references/correctness-checks.md` —— Correctness 轴的 bug 检查清单与误报控制
-- `references/standards-baseline.md` —— Standards 轴的仓库规范 + 12 条 Fowler smell 基线
-- `references/verification.md` —— 三轴执行细节、并行策略、能力边界
-- `references/report-format.md` —— 输出模板
-- `references/evaluation-cases.md` —— 评审范围、证据与降级的可复核正反例
+需要解释分轴理由时查 `references/why-separate-axes.md`。维护本技能时用 `references/evaluation-cases.md` 复核行为。
