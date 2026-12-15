@@ -16,6 +16,14 @@
 
 ### Added
 
+- 
+
+---
+
+## [0.19.5] - 2026-12-15
+
+### Added
+
 - 新增 `implementation-workflow`、`diff-review` 的行为验收正反例，补充调试授权与架构调查范围案例。
 
 ### Changed
