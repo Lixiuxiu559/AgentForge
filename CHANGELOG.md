@@ -16,6 +16,14 @@
 
 ### Added
 
+- 
+
+---
+
+## [0.20.0] - 2026-12-17
+
+### Added
+
 - 新增 Google Antigravity 原生插件清单 `.antigravity-plugin/plugin.json`。Antigravity、Claude Code 和 Codex 共用仓库根目录 `skills/` 下的 14 项技能。
 
 ### Changed

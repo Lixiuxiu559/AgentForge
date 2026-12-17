@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agentforge",
   "displayName": "AgentForge",
-  "version": "0.19.5",
+  "version": "0.20.0",
   "description": "通用 agent 工作流与工程技能集：覆盖计划追问、需求与架构设计、调研、测试设计、实施编排、Bug 调试、评审与质量审计的十四个工程技能。",
   "suggestedPrompts": [
     "用 AgentForge 的 grilling 逐题追问并压力测试这个计划，每题给出推荐，等我回答后再继续。",
