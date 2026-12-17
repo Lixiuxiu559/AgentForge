@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * AgentForge Doctor —— 三种宿主的插件结构与资产体检。
+ * AgentForge Doctor —— 四种宿主的插件结构与资产体检。
  *
  * 零依赖，只用 node: 内置模块。检查项：
  *   1. 插件清单与市场清单
- *   2. Claude Code、Codex 与 package.json 的版本号一致性
+ *   2. Claude Code、Codex、Antigravity 与 package.json 的版本号一致性
  *   3. 组件目录位置（必须在插件根，不能嵌进 .claude-plugin/）
  *   4. 技能 frontmatter 与目录名一致性
  *   5. 技能内 references 引用是否存在
@@ -186,36 +186,80 @@ function checkCodexPlugin() {
   }
 }
 
-/* ─────────────────────── 1b. 三处版本一致性 ─────────────────────── */
+function checkAntigravityPlugin() {
+  const manifestPath = path.join(ROOT, '.antigravity-plugin', 'plugin.json')
+  let plugin
+  try {
+    plugin = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+    if (plugin.name !== 'agentforge') add('error', 'antigravity', 'Antigravity 插件名必须是 agentforge')
+    if (plugin.$schema !== 'https://antigravity.google/schemas/v1/plugin.json') {
+      add('error', 'antigravity', 'Antigravity 清单的 $schema 必须指向官方 plugin.json schema')
+    }
+    for (const field of ['displayName', 'description', 'version', 'author', 'homepage', 'repository', 'license']) {
+      if (!plugin[field]) add('error', 'antigravity', `Antigravity 清单缺少 ${field}`)
+    }
+    if (!Array.isArray(plugin.suggestedPrompts) || plugin.suggestedPrompts.length === 0 ||
+        plugin.suggestedPrompts.length > 3 || plugin.suggestedPrompts.some((p) => typeof p !== 'string' || p.trim() === '')) {
+      add('error', 'antigravity', 'Antigravity 清单的 suggestedPrompts 应为 1 至 3 条非空字符串')
+    }
+    if (!Array.isArray(plugin.keywords) || plugin.keywords.length === 0) {
+      add('error', 'antigravity', 'Antigravity 清单缺少 keywords')
+    }
+    if ('skills' in plugin) {
+      add('error', 'antigravity', 'Antigravity 清单不应另列 skills 目录', '直接使用插件根 skills/，避免复制或重复加载技能')
+    }
+    if ('mcpServers' in plugin || 'apps' in plugin) {
+      add('error', 'antigravity', '本插件没有 MCP 资产，不应声明对应依赖')
+    }
+  } catch (e) {
+    add('error', 'antigravity', `${rel(manifestPath)} 缺失或不是合法 JSON`, String(e.message))
+  }
+  if (exists(path.join(ROOT, '.antigravity-plugin', 'skills'))) {
+    add('error', 'antigravity', '.antigravity-plugin/ 内不应复制 skills/', '技能真源只能是仓库根 skills/')
+  }
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
+    if (!pkg.files?.includes('.antigravity-plugin')) {
+      add('error', 'antigravity', 'npm files 未包含 .antigravity-plugin，按 npm 分发时会漏掉 Antigravity 清单')
+    }
+  } catch {
+    // package.json 的错误由 DSH 适配检查报告。
+  }
+}
+
+/* ─────────────────────── 1b. 四处版本一致性 ─────────────────────── */
 
 /**
- * Claude Code、Codex 分别读取自己的插件清单，DSH/npm 读取 package.json。
- * 三处漂移会导致各宿主看到不同版本。
+ * Claude Code、Codex、Antigravity 分别读取自己的插件清单，DSH/npm 读取 package.json。
+ * 四处漂移会导致各宿主看到不同版本。
  */
 function checkVersionSync() {
   const pluginPath = path.join(ROOT, '.claude-plugin', 'plugin.json')
   const pkgPath = path.join(ROOT, 'package.json')
   const codexPath = path.join(ROOT, '.codex-plugin', 'plugin.json')
-  if (!exists(pluginPath) || !exists(pkgPath) || !exists(codexPath)) return
+  const antigravityPath = path.join(ROOT, '.antigravity-plugin', 'plugin.json')
+  if (!exists(pluginPath) || !exists(pkgPath) || !exists(codexPath) || !exists(antigravityPath)) return
 
   let plugin
   let pkg
   let codex
+  let antigravity
   try {
     plugin = JSON.parse(fs.readFileSync(pluginPath, 'utf8'))
     pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
     codex = JSON.parse(fs.readFileSync(codexPath, 'utf8'))
+    antigravity = JSON.parse(fs.readFileSync(antigravityPath, 'utf8'))
   } catch {
     return // JSON 非法已由 checkManifests 报告
   }
-  if (!plugin.version || !pkg.version || !codex.version) return
+  if (!plugin.version || !pkg.version || !codex.version || !antigravity.version) return
 
-  if (plugin.version !== pkg.version || plugin.version !== codex.version) {
+  if (plugin.version !== pkg.version || plugin.version !== codex.version || plugin.version !== antigravity.version) {
     add(
       'error',
       'version',
-      `三处版本号不一致：Claude Code=${plugin.version}，Codex=${codex.version}，npm=${pkg.version}`,
-      '发版应同步 bump 三处版本（node tools/release.mjs 已自动同步）',
+      `四处版本号不一致：Claude Code=${plugin.version}，Codex=${codex.version}，Antigravity=${antigravity.version}，npm=${pkg.version}`,
+      '发版应同步 bump 四处版本（node tools/release.mjs 已自动同步）',
     )
   }
 }
@@ -433,7 +477,7 @@ function report() {
     return 0
   }
 
-  const ORDER = ['manifest', 'codex', 'version', 'layout', 'skills', 'paths', 'dsh']
+  const ORDER = ['manifest', 'codex', 'antigravity', 'version', 'layout', 'skills', 'paths', 'dsh']
   const areas = [...new Set(findings.map((f) => f.area))].sort(
     (a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99),
   )
@@ -462,6 +506,7 @@ if (!exists(ROOT)) {
 
 checkManifests()
 checkCodexPlugin()
+checkAntigravityPlugin()
 checkVersionSync()
 checkComponentLayout()
 checkSkills()

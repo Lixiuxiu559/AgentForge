@@ -1,10 +1,10 @@
 # 构建与发布
 
-> 说明三个清单的版本同步、release.mjs 的前置检查、tag 触发的 GitHub Release；不证明某个版本已在客户端安装生效。
+> 说明四个清单的版本同步、release.mjs 的前置检查、tag 触发的 GitHub Release；不证明某个版本已在客户端安装生效。
 
 ## 概述
 
-发布是一条命令加一次推送：`node tools/release.mjs <patch|minor|major|x.y.z>` 同步三处版本号、更新 CHANGELOG、提交并打附注标签；推送标签后 `release.yml` 校验版本并创建 GitHub Release。普通 push 只跑 `validate.yml`，不产生 Release。
+发布是一条命令加一次推送：`node tools/release.mjs <patch|minor|major|x.y.z>` 同步四处版本号、更新 CHANGELOG、提交并打附注标签；推送标签后 `release.yml` 校验版本并创建 GitHub Release。普通 push 只跑 `validate.yml`，不产生 Release。
 
 ```mermaid
 sequenceDiagram
@@ -14,7 +14,7 @@ sequenceDiagram
   participant GH as GitHub
   D->>M: 合并已验证改动
   M->>R: release.mjs patch
-  R->>R: 前置检查、bump 三处、改 CHANGELOG、提交、打标签
+  R->>R: 前置检查、bump 四处、改 CHANGELOG、提交、打标签
   R-->>GH: push --follow-tags
   GH->>GH: release.yml：doctor + package.json 版本匹配
   GH->>GH: 创建 Release（正文取自 CHANGELOG）
@@ -35,11 +35,11 @@ node tools/release.mjs patch --dry-run    # 只预览
 
 1. 工作区干净。
 2. 当前分支为 `main`。
-3. `doctor` 通过（含三处版本一致性）。
+3. `doctor` 通过（含四处版本一致性）。
 4. 计算新版本；与当前相同则中止。
 5. 目标标签不存在。
 6. CHANGELOG 的 `Unreleased` 非空。
-7. 写回三处清单版本（[package.json](../../../package.json)、两份 plugin.json）。
+7. 写回四处清单版本（[package.json](../../../package.json) 与三份 plugin.json）。
 8. 把 `Unreleased` 转为 `## [x.y.z] - 日期`，并留一个空的 `Unreleased`（[CHANGELOG 更新](../../../tools/release.mjs#L171)）。
 9. 提交 `chore(release): vX.Y.Z`，打**附注标签** `git tag -a`（[打标签](../../../tools/release.mjs#L179)）。
 
@@ -86,12 +86,13 @@ npm 分发当前停用：`publish.yml` 仅手动触发，`release.mjs` 不发布
 
 - 发版必须在 `main` 且工作区干净；知识或文档同步若形成后续提交，把尚未推送的标签用 `git tag -fa` 移到检查通过的提交。
 - 标签推送后不要移动远端标签：已发布内容有问题就发新版本。
-- 三处版本号由脚本同步，手工只改一处会被 `doctor` 与 `release.yml` 的版本匹配检查拦下。
+- 四处版本号由脚本同步，手工只改一处会被 `doctor` 与 `release.yml` 的版本匹配检查拦下。
 - 工作流成功只说明校验与 Release 创建成功，不代表用户已安装或某个客户端已生效。
 
 <details><summary>来源</summary>
 
 - [tools/release.mjs](../../../tools/release.mjs)
+- [.antigravity-plugin/plugin.json](../../../.antigravity-plugin/plugin.json)
 - [tools/changelog-section.mjs](../../../tools/changelog-section.mjs)
 - [.github/workflows/release.yml](../../../.github/workflows/release.yml)
 - [.github/workflows/validate.yml](../../../.github/workflows/validate.yml)

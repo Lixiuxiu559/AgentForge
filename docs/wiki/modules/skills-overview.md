@@ -45,7 +45,7 @@ flowchart LR
 ### 调用策略
 
 - 默认技能允许用户与模型调用；`architecture-scout` 只接受用户主动调用，避免模型自行发起全仓调查（[SKILL.md](../../../skills/architecture-scout/SKILL.md)）。
-- DSH 侧的 `dsh-model-invocable`、`disable-model-invocation`、`user-invocable` 由桥接解释（[src/index.js](../../../src/index.js#L145)）；Codex 侧 `architecture-scout` 用 `agents/openai.yaml` 固定同样的策略。
+- DSH 侧的 `dsh-model-invocable`、`disable-model-invocation`、`user-invocable` 由桥接解释（[src/index.js](../../../src/index.js#L145)）；Codex 侧 `architecture-scout` 用 `agents/openai.yaml` 固定同样的策略；Claude Code 与 Antigravity 侧由技能说明限定只主动调用。
 
 ### 独立使用与按需协作
 
@@ -64,7 +64,7 @@ flowchart LR
 ## 修改须知
 
 - 改触发条件、修复授权或委派范围时，同步相关技能的 `references/evaluation-cases.md` 正反例及受影响的 Wiki 页面。
-- 新增技能要同时更新三处清单的描述、`doctor` 的命名检查与版本号，见[构建与发布](../guides/release.md)。
+- 新增技能要同时更新四处清单的描述、`doctor` 的命名检查与版本号，见[构建与发布](../guides/release.md)。
 - 改变技能的默认可调用性属于行为契约变化，按 MINOR 处理。
 - 技能改名会使 `/agentforge:<旧名>` 立即失效，属于破坏性变更。
 

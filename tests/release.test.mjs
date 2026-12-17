@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const manifests = [
-  '.claude-plugin/plugin.json', '.codex-plugin/plugin.json', 'package.json',
+  '.claude-plugin/plugin.json', '.codex-plugin/plugin.json', '.antigravity-plugin/plugin.json', 'package.json',
 ]
 
 async function releaseFixture(t) {
@@ -41,7 +41,7 @@ async function releaseFixture(t) {
   return { root, git, release }
 }
 
-test('release dry-run preserves all three manifests, changelog, commit and tags', async t => {
+test('release dry-run preserves all four manifests, changelog, commit and tags', async t => {
   const { root, git, release } = await releaseFixture(t)
   const files = [...manifests, 'CHANGELOG.md']
   const before = await Promise.all(files.map(file => readFile(join(root, file), 'utf8')))
@@ -53,7 +53,7 @@ test('release dry-run preserves all three manifests, changelog, commit and tags'
   assert.equal(git('status', '--porcelain'), '')
 })
 
-test('patch release commits all three versions and changelog under the release tag', async t => {
+test('patch release commits all four versions and changelog under the release tag', async t => {
   const { root, git, release } = await releaseFixture(t)
   const previousHead = git('rev-parse', 'HEAD')
   release('patch')
@@ -75,10 +75,10 @@ test('patch release commits all three versions and changelog under the release t
   assert.equal(git('status', '--porcelain'), '')
 })
 
-test('real doctor accepts the three supported manifests and rejects version drift in each', async t => {
+test('real doctor accepts the four supported manifests and rejects version drift in each', async t => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'agentforge-doctor-')))
   t.after(() => rm(root, { recursive: true, force: true }))
-  for (const file of ['.claude-plugin', '.codex-plugin', '.agents/plugins', 'package.json', 'src', 'skills', 'cordis.patch.yml', 'tools']) {
+  for (const file of ['.claude-plugin', '.codex-plugin', '.antigravity-plugin', '.agents/plugins', 'package.json', 'src', 'skills', 'cordis.patch.yml', 'tools']) {
     await mkdir(dirname(join(root, file)), { recursive: true })
     await cp(join(ROOT, file), join(root, file), { recursive: true })
   }
@@ -91,7 +91,7 @@ test('real doctor accepts the three supported manifests and rejects version drif
     await writeFile(target, JSON.stringify({ ...JSON.parse(original), version: '99.0.0' }))
     const run = doctor()
     assert.equal(run.status, 1, file)
-    assert.match(run.stdout, /三处版本号不一致/, file)
+    assert.match(run.stdout, /四处版本号不一致/, file)
     await writeFile(target, original)
   }
 })

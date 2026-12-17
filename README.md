@@ -14,7 +14,7 @@
 
 **AgentForge 是一套面向 Coding Agent 的工程技能插件。** 用项目 Wiki 沉淀代码知识，用工程工作流推进实现与验证，覆盖理解仓库、开发功能、定位 Bug、评审改动和检查测试。
 
-安装到 **Codex、Claude Code 或 DeepSeek Harness**，在你已有的仓库里工作。你提出目标，Agent 按技能组织调查、实施与验证，并交代结果和未解决的问题。
+安装到 **Codex、Claude Code、Google Antigravity 或 DeepSeek Harness**，在你已有的仓库里工作。你提出目标，Agent 按技能组织调查、实施与验证，并交代结果和未解决的问题。
 
 [开始使用](#开始使用) · [项目 Wiki](#让开发者和-agent-都读得懂你的项目) · [全部技能](#按需选择十四个技能) · [安装与更新](docs/installation.md)
 
@@ -94,6 +94,16 @@ claude plugin install agentforge@agentforge
 ```
 
 安装后重启 Claude Code。也可以用 `/agentforge:implementation-workflow` 等命令明确选择技能。
+
+### Google Antigravity
+
+```bash
+agy plugin install /path/to/AgentForge
+agy plugin install https://github.com/Lixiuxiu559/AgentForge
+agy plugin list --json
+```
+
+本地安装使用仓库路径，仓库发布到默认分支后也可用 GitHub 链接安装。安装后可直接描述任务，或用 `/implementation-workflow` 等命令明确选择技能。升级时重新执行 `agy plugin install`（或先 `agy plugin uninstall agentforge` 再安装）；详见[安装与更新](docs/installation.md)。
 
 ### DeepSeek Harness
 

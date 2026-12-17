@@ -7,7 +7,7 @@
 
 > **注意**：只有 bump `.claude-plugin/plugin.json` 的 `version` 并打标签才算发版。
 > 日常 push 不改变用户看到的版本。发版时 `release.mjs` 会**同步 bump
-> `.codex-plugin/plugin.json` 与 `package.json`**，三处漂移会被 `doctor` 判为 error。
+> `.codex-plugin/plugin.json`、`.antigravity-plugin/plugin.json` 与 `package.json`**，四处漂移会被 `doctor` 判为 error。
 > 详见 [`docs/releasing.md`](docs/releasing.md)。
 
 ---
@@ -16,7 +16,7 @@
 
 ### Added
 
-- 
+- 新增 Google Antigravity 原生插件清单 `.antigravity-plugin/plugin.json`，与 Claude Code、Codex 共用仓库根 `skills/` 真源；发版脚本同步四处版本，安装、调用、升级卸载与多平台重复加载说明同步更新。
 
 ---
 

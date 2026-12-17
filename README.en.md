@@ -14,7 +14,7 @@
 
 **AgentForge is an engineering skills plugin for coding agents.** Build a Project Wiki to preserve code knowledge, then use practical workflows to implement and validate changes. The skills cover understanding a repository, building features, debugging, reviewing changes and assessing tests.
 
-Install it in **Codex, Claude Code or DeepSeek Harness** and work in your existing repository. You set the goal; the agent uses the skills to organize investigation, implementation and validation, then reports results and unresolved issues.
+Install it in **Codex, Claude Code, Google Antigravity or DeepSeek Harness** and work in your existing repository. You set the goal; the agent uses the skills to organize investigation, implementation and validation, then reports results and unresolved issues.
 
 [Get started](#get-started) · [Project Wiki](#project-knowledge-that-developers-and-agents-can-navigate) · [All skills](#choose-from-fourteen-skills) · [Installation and updates](docs/installation.md)
 
@@ -98,6 +98,18 @@ claude plugin install agentforge@agentforge
 ```
 
 Restart Claude Code after installation. You can also select a skill explicitly with commands such as `/agentforge:implementation-workflow`.
+
+### Google Antigravity
+
+Install from a local checkout or directly from the GitHub repository:
+
+```bash
+agy plugin install /path/to/AgentForge
+agy plugin install https://github.com/Lixiuxiu559/AgentForge
+agy plugin list --json
+```
+
+Describe the task in natural language or invoke a skill explicitly with `/<skill-name>`, such as `/implementation-workflow`. Re-run `agy plugin install` (or uninstall and reinstall) to upgrade. See [Installation and updates](docs/installation.md) (Chinese) for details and duplicate-loading notes.
 
 ### DeepSeek Harness
 

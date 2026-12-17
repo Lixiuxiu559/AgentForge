@@ -76,6 +76,12 @@
 
 Codex 安装后加载插件副本；修改仓库文件不会自动更新已安装副本。更新 marketplace/插件并开启新任务后再验证技能发现、reference 路径与实际委派行为。独立上下文和并行仍由当前 Codex 宿主提供。
 
+## Google Antigravity 装配
+
+`.antigravity-plugin/plugin.json` 是 Antigravity 在多平台仓库中的原生插件清单位置（与 `.claude-plugin/`、`.codex-plugin/` 并存时放在 `.antigravity-plugin/`）；`$schema` 指向 Antigravity 官方 schema，组件目录留在插件根，十四个技能由默认的 `skills/` 目录发现。清单不另列 `skills` 附加路径，也不包含 MCP、agents、rules 或 hooks；不复制技能，因此与 Claude Code、Codex 和 DSH 共用同一份 `skills/` 真源。`architecture-scout` 的只主动调用边界与其他非 Codex/DSH 宿主一样由技能说明约束。
+
+`agy plugin install <repo>` 将插件目录复制到 `~/.gemini/config/plugins/agentforge/` 后加载；`agy plugin list --json` 报告版本、来源与技能列表。`agy plugin validate <repo>` 使用 Antigravity loader 校验清单和组件，根 `AGENTS.md` 被忽略是该多平台仓库的已知 warning（非 strict 通过）。版本与其余清单同步，更新时从本地路径或 GitHub 来源重新安装（替换已有安装），或卸载后重装。
+
 ## DSH 装配
 
 `package.json` 声明 `dsh.bundle.patch`，`cordis.patch.yml` 加载 `src/index.js`。桥接代码只使用 Node 内置模块，不依赖 DSH 内部 npm 包。
@@ -101,24 +107,24 @@ Codex 安装后加载插件副本；修改仓库文件不会自动更新已安�
 
 ## 验证边界
 
-`tools/doctor.mjs` 验证三端结构、清单、版本、技能引用、发布资产与入口契约。Node 内置测试验证在仅有 skills 服务时加载 DSH 插件、动态扫描、按需加载、资源路径与 invocation 策略。CI 在 Node 22/24 上运行。
+`tools/doctor.mjs` 验证四端结构、清单、版本、技能引用、发布资产与入口契约。Node 内置测试验证在仅有 skills 服务时加载 DSH 插件、动态扫描、按需加载、资源路径与 invocation 策略，并核对四份清单版本与根 `skills/` 的单一真源。CI 在 Node 22/24 上运行。
 
-这些检查验证包内行为，不替代 Claude Code / DSH / 其他宿主的真实派发测试；不声称每个宿主都具备相同并发或上下文能力。
+这些检查验证包内行为与清单契约，不替代各宿主安装后的真实模型派发测试；不声称每个宿主都具备相同并发或上下文能力。
 
 ## 组件与数据流
 
-本项目的架构约定与实现分层如下，2026-10-31 按 src/index.js、cordis.patch.yml、三端清单、package.json 及技能目录补充静态说明；宿主实际执行结果另行记录。
+本项目的架构约定与实现分层如下，2026-12-17 按 src/index.js、cordis.patch.yml、四端清单、package.json 及技能目录补充静态说明；宿主实际执行结果另行记录。
 
 | 组件 | 职责与边界 |
 |---|---|
 | skills 目录 | 技能正文、references、assets 和脚本；共用方法真源，不提供独立常驻 Agent 服务 |
 | DSH provider | src/index.js 依赖宿主 skills 服务注册 provider；list 扫描目录并读 frontmatter，get 按 locator 返回正文、资源目录和路径 |
-| Codex / Claude Code 清单 | 声明插件或技能目录供相应宿主发现；清单存在不能证明用户安装成功 |
+| Codex / Claude Code / Antigravity 清单 | 声明插件或技能目录供相应宿主发现；清单存在不能证明用户安装成功 |
 | 宿主 | 提供模型、工具、执行与可用的委派能力；用户目标项目与技能安装目录分离 |
 | Wiki CLI | 按显式项目根执行 scan/check，只读；不修改文档、不写入复核记录，也不提供外部模型或部署服务 |
 | 分发工具与 CI | 校验、版本准备和按触发条件发布；实际安装和运行结果需另行取证 |
 
-DSH 路径为：宿主加载 bundle → apply 注册 provider → list 暴露候选 → get 按需读取正文与资源位置 → 宿主执行技能方法。Codex/Claude Code 通过各自清单发现共用技能；具体缓存与调度由宿主决定。Wiki 路径为：Agent 在目标项目取证并生成或更新页面 → CLI 对目标项目文件执行机械检查 → 知识随目标项目提交。源码未定义独立数据库、消息队列或自营在线 API；目标项目的数据和外部服务不因此成为本插件的托管资源。
+DSH 路径为：宿主加载 bundle → apply 注册 provider → list 暴露候选 → get 按需读取正文与资源位置 → 宿主执行技能方法。Codex/Claude Code/Antigravity 通过各自清单发现共用技能；具体缓存与调度由宿主决定。Antigravity 本地安装会复制插件目录到 `~/.gemini/config/plugins/agentforge/`，与 Codex 缓存副本一样需要重新安装更新。Wiki 路径为：Agent 在目标项目取证并生成或更新页面 → CLI 对目标项目文件执行机械检查 → 知识随目标项目提交。源码未定义独立数据库、消息队列或自营在线 API；目标项目的数据和外部服务不因此成为本插件的托管资源。
 
 ## 架构核验范围
 
