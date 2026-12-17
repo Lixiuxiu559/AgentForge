@@ -7,7 +7,7 @@
 
 > **注意**：只有 bump `.claude-plugin/plugin.json` 的 `version` 并打标签才算发版。
 > 日常 push 不改变用户看到的版本。发版时 `release.mjs` 会**同步 bump
-> `.codex-plugin/plugin.json` 与 `package.json`**，三处漂移会被 `doctor` 判为 error。
+> `.codex-plugin/plugin.json`、`.antigravity-plugin/plugin.json` 与 `package.json`**，四处漂移会被 `doctor` 判为 error。
 > 详见 [`docs/releasing.md`](docs/releasing.md)。
 
 ---
@@ -16,7 +16,16 @@
 
 ### Added
 
-- 
+- 新增 Google Antigravity 原生插件清单 `.antigravity-plugin/plugin.json`。Antigravity、Claude Code 和 Codex 共用仓库根目录 `skills/` 下的 14 项技能。
+
+### Changed
+
+- 保留 Claude Code 和 Codex 现有的安装与调用入口，继续兼容 Pi 和 DeepSeek Harness。
+- `tools/release.mjs` 同步更新三份 `plugin.json` 和 `package.json` 的版本号。安装指南和参考文档补充了 Antigravity 的安装、调用、升级、卸载及避免重复加载的说明。
+
+### Known issues
+
+- 仓库根目录的 `AGENTS.md` 位于 Antigravity 的 `rules/` 目录之外，`agy plugin validate --strict` 会报告一条已知警告并以退出码 1 结束。请保留 `AGENTS.md`，使用 `agy plugin validate` 可通过非严格校验。
 
 ---
 

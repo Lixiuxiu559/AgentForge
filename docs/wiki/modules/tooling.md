@@ -9,7 +9,7 @@
 | 工具 | 用途 | 写入 |
 |---|---|---|
 | [doctor.mjs](../../../tools/doctor.mjs) | 插件结构、清单、技能、DSH 适配校验 | 只读 |
-| [release.mjs](../../../tools/release.mjs) | 同步三处版本号、CHANGELOG、提交、打标签 | 写入仓库 |
+| [release.mjs](../../../tools/release.mjs) | 同步四处版本号、CHANGELOG、提交、打标签 | 写入仓库 |
 | [changelog-section.mjs](../../../tools/changelog-section.mjs) | 抽取 CHANGELOG 版本段作 Release 正文 | 只读 |
 | [src/index.js](../../../src/index.js) | DSH 技能提供者 | 只读 |
 
@@ -22,13 +22,14 @@
 | 检查 | 关注点 | 位置 |
 |---|---|---|
 | 清单 | Claude Code 清单与 marketplace 存在、名称 kebab-case、市场声明插件 | [checkManifests](../../../tools/doctor.mjs#L81) |
-| Codex | 插件名固定 `agentforge`、`skills: "./skills/"`、marketplace 指向 `./`、`architecture-scout` 只接受主动调用 | [checkCodexPlugin](../../../tools/doctor.mjs#L117) |
-| 版本一致 | 三处清单版本同步 | [checkVersionSync](../../../tools/doctor.mjs#L195) |
-| 组件布局 | `commands/agents/skills/hooks` 不能在 `.claude-plugin/` 内，必须有 `skills/` | [checkComponentLayout](../../../tools/doctor.mjs#L225) |
-| 技能 | frontmatter 有 name/description、名字与目录一致、`references/` 引用存在、无嵌套 SKILL.md | [checkSkills](../../../tools/doctor.mjs#L254) |
-| 硬编码路径 | 技能内不写死安装路径 | [checkHardcodedPaths](../../../tools/doctor.mjs#L290) |
-| DSH 适配 | `dsh.bundle.patch` 存在、`main` 指向真实文件、`files` 含 `src`/`skills`/`cordis.patch.yml`、桥接导出 `apply` 且只依赖 `skills` | [checkDshAdaptation](../../../tools/doctor.mjs#L329) |
-| 命名冲突 | 与 Claude Code 内置技能同名时警告 | [checkNaming](../../../tools/doctor.mjs#L408) |
+| Codex | 插件名固定 `agentforge`、`skills: "./skills/"`、marketplace 指向 `./`、`architecture-scout` 只接受主动调用 | [checkCodexPlugin](../../../tools/doctor.mjs) |
+| Antigravity | 原生 schema、名称与元数据、无额外 `skills` 字段或技能副本、`files` 包含 `.antigravity-plugin` | [checkAntigravityPlugin](../../../tools/doctor.mjs) |
+| 版本一致 | 四处清单版本同步 | [checkVersionSync](../../../tools/doctor.mjs) |
+| 组件布局 | `commands/agents/skills/hooks` 不能在 `.claude-plugin/` 内，必须有 `skills/` | [checkComponentLayout](../../../tools/doctor.mjs) |
+| 技能 | frontmatter 有 name/description、名字与目录一致、`references/` 引用存在、无嵌套 SKILL.md | [checkSkills](../../../tools/doctor.mjs) |
+| 硬编码路径 | 技能内不写死安装路径 | [checkHardcodedPaths](../../../tools/doctor.mjs) |
+| DSH 适配 | `dsh.bundle.patch` 存在、`main` 指向真实文件、`files` 含 `src`/`skills`/`cordis.patch.yml`、桥接导出 `apply` 且只依赖 `skills` | [checkDshAdaptation](../../../tools/doctor.mjs) |
+| 命名冲突 | 与 Claude Code 内置技能同名时警告 | [checkNaming](../../../tools/doctor.mjs) |
 
 `files` 白名单是最隐蔽的失败点：漏掉 `skills` 时 DSH 侧“装载成功但什么都没注册”，所以 doctor 把它当 error。
 
@@ -45,12 +46,12 @@
 | 职责 | 位置 |
 |---|---|
 | 报告与退出码 | [report](../../../tools/doctor.mjs#L425) |
-| 版本同步与打标签 | [release.mjs](../../../tools/release.mjs#L179) |
+| 版本同步与打标签 | [release.mjs](../../../tools/release.mjs) |
 | 桥接插件导出 | [apply](../../../src/index.js#L194) |
 
 ## 修改须知
 
-- 新增技能后，核对 `doctor` 的命名、Codex、DSH 检查，并同步更新清单描述与相关测试。
+- 新增技能后，核对 `doctor` 的命名、Codex、Antigravity、DSH 检查，并同步更新清单描述与相关测试。
 - 改 `package.json` 的 `files` 会改变 DSH 安装结果，改完跑 `node tools/doctor.mjs`。
 - 工具输出路径冲突时串行执行：覆盖率、构建与突变工具可能共享产物。
 
@@ -61,6 +62,7 @@
 - [tools/changelog-section.mjs](../../../tools/changelog-section.mjs)
 - [src/index.js](../../../src/index.js)
 - [package.json](../../../package.json)
+- [.antigravity-plugin/plugin.json](../../../.antigravity-plugin/plugin.json)
 - [cordis.patch.yml](../../../cordis.patch.yml)
 
 </details>

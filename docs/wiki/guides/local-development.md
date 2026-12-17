@@ -10,15 +10,19 @@
 
 ### 本地安装
 
-本地安装用于验证真实加载：Claude Code 与 DSH 本地目录直接读盘；Codex 使用安装副本，改动后需刷新或重装并开启新任务。
+本地安装用于验证真实加载：Claude Code 与 DSH 本地目录直接读盘；Codex 与 Antigravity 使用安装副本，改动后需刷新或重装并开启新任务。
 
 ```bash
 claude plugin marketplace add /path/to/AgentForge
 claude plugin install agentforge@agentforge
 codex plugin marketplace add /path/to/AgentForge
 codex plugin add agentforge@agentforge
+agy plugin validate /path/to/AgentForge
+agy plugin install /path/to/AgentForge
 dsh plugin --profile <name> add /abs/path/to/AgentForge
 ```
+
+`agy plugin validate` 在多平台仓库会因根目录 `AGENTS.md` 被忽略产生一条已知 warning，非 strict 模式退出码为 0；根 `AGENTS.md` 是仓库规范，勿移除，这不是安装失败。`agy plugin install` 会把仓库复制到 `~/.gemini/config/plugins/agentforge/`。
 
 ### 测试
 
@@ -30,7 +34,8 @@ node tools/doctor.mjs     # 结构与清单校验
 | 测试文件 | 覆盖 |
 |---|---|
 | `skill-provider.test.mjs` | DSH 桥接发现十四个技能、调用策略、反引号与 Markdown 链接引用的资源可读、迁移后重新扫描 |
-| `release.test.mjs` | `--dry-run` 不改动、patch 发版同步三处版本与 CHANGELOG |
+| `release.test.mjs` | `--dry-run` 不改动、patch 发版同步四处版本与 CHANGELOG |
+| `plugin-manifests.test.mjs` | 四份清单版本一致、Antigravity 元数据与无技能副本、`files` 白名单 |
 | `complexity-audit.test.mjs` | `crap.cjs` 在 `type: module` 源码树下可运行 |
 | `wiki-*.test.mjs` | wiki 的 scan、catalog 检查、链接与锚点 |
 
@@ -40,7 +45,7 @@ node tools/doctor.mjs     # 结构与清单校验
 
 1. 在 `skills/<kebab-name>/SKILL.md` 写 frontmatter（`name` 与目录一致、`description` 说明何时用）。
 2. 需要时加 `references/`、`scripts/`；SKILL.md 中用反引号写的 `references/...` 路径必须真实存在，`doctor` 会检查。
-3. 同步三处清单的描述；改版本号与发版见[构建与发布](release.md)。
+3. 同步四处清单的描述；改版本号与发版见[构建与发布](release.md)。
 4. 跑 `npm test`、`node tools/doctor.mjs`。
 5. 在本地宿主里重新加载，确认技能可被发现、资源路径可读。
 
@@ -56,12 +61,14 @@ node tools/doctor.mjs     # 结构与清单校验
 
 - `doctor` 失败时的 error 必须修；warn（如与内置技能同名）需要判断是否接受。
 - 修改 `src/index.js` 的 frontmatter 解析后，运行 `skill-provider.test.mjs`，核对发现、调用策略和按需读取行为。
+- 修改 `.antigravity-plugin/plugin.json` 后运行 `node tools/doctor.mjs`，并在隔离环境用 `agy plugin validate` 确认技能数量与元数据。
 - 本地验证与已发布版本是两回事；仓库改动不代表用户已拿到更新。
 
 <details><summary>来源</summary>
 
 - [package.json](../../../package.json)
 - [tools/doctor.mjs](../../../tools/doctor.mjs)
+- [.antigravity-plugin/plugin.json](../../../.antigravity-plugin/plugin.json)
 - [tests](../../../tests)
 - [README.md](../../../README.md)
 - [docs/releasing.md](../../../docs/releasing.md)

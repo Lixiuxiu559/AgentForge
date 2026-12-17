@@ -83,7 +83,7 @@ npm unpublish dsh-agentforge@0.4.2 --force
 
 ```bash
 # 1. 先把 CHANGELOG 的 [Unreleased] 写清（release.mjs 会拒绝空段落）
-# 2. 发版：同步 bump 三处版本 → 提交 → 打标签 → 推送
+# 2. 发版：同步 bump 四处版本 → 提交 → 打标签 → 推送
 node tools/release.mjs patch --push
 
 # 3. 当前只会自动创建 GitHub Release；npm 工作流仍需单独启用
