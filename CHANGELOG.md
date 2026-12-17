@@ -14,9 +14,9 @@
 
 ## [Unreleased]
 
-### Added
+### Changed
 
-- 
+- `prototype` 区分页面范围（T1～T3）与交付深度（L1～L3）：默认按需先给核心首稿，按深度裁剪样式基线、清单、状态结构与走查；修改已有原型保留原交互与指定产物，只检查受影响范围，并同步技能引用与 Wiki（[#6](https://github.com/Lixiuxiu559/AgentForge/issues/6)）。
 
 ---
 

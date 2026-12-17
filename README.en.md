@@ -77,7 +77,7 @@ standards and requirements findings separately.
 
 *This illustrates capabilities; it is not a host recording. Choose the skills your task needs. Running the entire sequence is optional. [View the still image](docs/assets/workflow.en.png).*
 
-For a formal PRD, page prototype, technical design or test case design, use `pm`, `prototype`, `architecture-design` or `test-design` respectively. These skills deliver HTML. Implementing agreed requirements or adding tests does not automatically start these workflows.
+For a formal PRD, page prototype, technical design or test case design, use `pm`, `prototype`, `architecture-design` or `test-design` respectively. These skills deliver HTML; prototypes may start with a static quick mockup depending on delivery depth. Implementing agreed requirements or adding tests does not automatically start these workflows.
 
 ## Get started
 
@@ -133,7 +133,7 @@ Restart the corresponding profile after installation. See [Installation and upda
 | Diagnose and fix a bug | [`bug-debugging`](skills/bug-debugging/SKILL.md) | Root-cause evidence, a proposed fix and regression checks. Approval comes first unless existing authorization covers the fix |
 | Review changes before committing | [`diff-review`](skills/diff-review/SKILL.md) | Separate findings for correctness, standards and requirements, or just the requested area |
 | Investigate code or technical questions | [`research`](skills/research/SKILL.md) | Evidence-based conclusions from multi-step investigation and cross-checking |
-| Turn an idea into a reviewable design | [`pm`](skills/pm/SKILL.md) · [`prototype`](skills/prototype/SKILL.md) · [`architecture-design`](skills/architecture-design/SKILL.md) | A PRD, page prototype or technical design, delivered as HTML |
+| Turn an idea into a reviewable design | [`pm`](skills/pm/SKILL.md) · [`prototype`](skills/prototype/SKILL.md) · [`architecture-design`](skills/architecture-design/SKILL.md) | HTML PRDs and technical designs, or page prototypes by delivery depth (static quick mockups allowed) |
 | Assess test protection | [`test-design`](skills/test-design/SKILL.md) · [`mutation-testing`](skills/mutation-testing/SKILL.md) | Gaps in business scenarios and assertions, or an audit using existing mutation-testing tools |
 | Assess change risk and refactoring opportunities | [`complexity-audit`](skills/complexity-audit/SKILL.md) · [`architecture-scout`](skills/architecture-scout/SKILL.md) | Complexity and coverage risks, or evidence-based architecture candidates; architecture investigation requires an explicit user request |
 | Prepare a separate development directory | [`worktree`](skills/worktree/SKILL.md) | Create or safely remove a Git worktree while preserving the branch |
