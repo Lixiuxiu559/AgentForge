@@ -73,7 +73,7 @@
 
 *能力组合示意，并非宿主实录。按任务选择技能，不要求跑完整条流程。[查看静态图](docs/assets/workflow.zh-CN.png)。*
 
-需要正式 PRD、页面原型、技术方案或测试用例设计时，分别用 `pm`、`prototype`、`architecture-design`、`test-design` 交付 HTML。按已定需求实施或补测试时，不自动补这些文档。
+需要正式 PRD、页面原型、技术方案或测试用例设计时，分别用 `pm`、`prototype`、`architecture-design`、`test-design` 交付 HTML；原型按交付深度可先给静态效果图。按已定需求实施或补测试时，不自动补这些文档。
 
 ## 开始使用
 
@@ -127,7 +127,7 @@ dsh plugin --profile web add github:Lixiuxiu559/AgentForge
 | 排查并修复 Bug | [`bug-debugging`](skills/bug-debugging/SKILL.md) | 根因证据、方案与回归验证。默认先确认，可复用明确的限定授权 |
 | 提交前评审 | [`diff-review`](skills/diff-review/SKILL.md) | 正确性、规范、需求三轴独立结论，或仅指定轴的结果 |
 | 调查代码与技术问题 | [`research`](skills/research/SKILL.md) | 多步取证、交叉验证后给出有证据的结论 |
-| 把想法变成可评审的设计 | [`pm`](skills/pm/SKILL.md) · [`prototype`](skills/prototype/SKILL.md) · [`architecture-design`](skills/architecture-design/SKILL.md) | HTML 形式的 PRD、页面原型或技术设计 |
+| 把想法变成可评审的设计 | [`pm`](skills/pm/SKILL.md) · [`prototype`](skills/prototype/SKILL.md) · [`architecture-design`](skills/architecture-design/SKILL.md) | HTML 形式的 PRD、技术设计与页面原型（快速效果图可为静态图） |
 | 检查测试保护 | [`test-design`](skills/test-design/SKILL.md) · [`mutation-testing`](skills/mutation-testing/SKILL.md) | 业务场景与断言缺口，或已有突变工具的审计结果 |
 | 判断修改风险与重构机会 | [`complexity-audit`](skills/complexity-audit/SKILL.md) · [`architecture-scout`](skills/architecture-scout/SKILL.md) | 复杂度与覆盖率风险，或有依据的架构候选；架构调查由你主动发起 |
 | 为开发准备独立工作目录 | [`worktree`](skills/worktree/SKILL.md) | 创建或安全移除 Git worktree，保留分支 |
