@@ -22,7 +22,7 @@ agy plugin install /path/to/AgentForge
 dsh plugin --profile <name> add /abs/path/to/AgentForge
 ```
 
-`agy plugin validate` 在多平台仓库会因根目录 `AGENTS.md` 被忽略产生一条已知 warning，非 strict 模式退出码为 0；`agy plugin install` 会把仓库复制到 `~/.gemini/config/plugins/agentforge/`。
+`agy plugin validate` 在多平台仓库会因根目录 `AGENTS.md` 被忽略产生一条已知 warning，非 strict 模式退出码为 0；根 `AGENTS.md` 是仓库规范，勿移除，这不是安装失败。`agy plugin install` 会把仓库复制到 `~/.gemini/config/plugins/agentforge/`。
 
 ### 测试
 

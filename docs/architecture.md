@@ -80,7 +80,7 @@ Codex 安装后加载插件副本；修改仓库文件不会自动更新已安�
 
 `.antigravity-plugin/plugin.json` 是 Antigravity 在多平台仓库中的原生插件清单位置（与 `.claude-plugin/`、`.codex-plugin/` 并存时放在 `.antigravity-plugin/`）；`$schema` 指向 Antigravity 官方 schema，组件目录留在插件根，十四个技能由默认的 `skills/` 目录发现。清单不另列 `skills` 附加路径，也不包含 MCP、agents、rules 或 hooks；不复制技能，因此与 Claude Code、Codex 和 DSH 共用同一份 `skills/` 真源。`architecture-scout` 的只主动调用边界与其他非 Codex/DSH 宿主一样由技能说明约束。
 
-`agy plugin install <repo>` 将插件目录复制到 `~/.gemini/config/plugins/agentforge/` 后加载；`agy plugin list --json` 报告版本、来源与技能列表。`agy plugin validate <repo>` 使用 Antigravity loader 校验清单和组件，根 `AGENTS.md` 被忽略是该多平台仓库的已知 warning（非 strict 通过）。版本与其余清单同步，更新时从本地路径或 GitHub 来源重新安装（替换已有安装），或卸载后重装。
+`agy plugin install <repo>` 普通安装可用，会将插件目录复制到 `~/.gemini/config/plugins/agentforge/` 后加载；`agy plugin list --json` 报告版本、来源与技能列表。`agy plugin validate <repo>` 使用 Antigravity loader 校验清单和组件，根 `AGENTS.md` 位于多平台插件 `rules/` 之外，被忽略是该仓库的已知 warning（非 strict 通过；勿移除根规范，不是安装失败）。版本与其余清单同步，更新时从本地路径或 GitHub 来源重新安装（替换已有安装），或卸载后重装。
 
 ## DSH 装配
 

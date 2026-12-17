@@ -39,7 +39,7 @@ node tools/release.mjs patch --dry-run    # 只预览
 4. 计算新版本；与当前相同则中止。
 5. 目标标签不存在。
 6. CHANGELOG 的 `Unreleased` 非空。
-7. 写回四处清单版本（[package.json](../../../package.json) 与三份 plugin.json）。
+7. 写回四处清单版本（[.claude-plugin/plugin.json](../../../.claude-plugin/plugin.json)、[.codex-plugin/plugin.json](../../../.codex-plugin/plugin.json)、[.antigravity-plugin/plugin.json](../../../.antigravity-plugin/plugin.json) 与 [package.json](../../../package.json)）。
 8. 把 `Unreleased` 转为 `## [x.y.z] - 日期`，并留一个空的 `Unreleased`（[CHANGELOG 更新](../../../tools/release.mjs#L171)）。
 9. 提交 `chore(release): vX.Y.Z`，打**附注标签** `git tag -a`（[打标签](../../../tools/release.mjs#L179)）。
 

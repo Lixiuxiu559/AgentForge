@@ -124,7 +124,7 @@ git push
 ```bash
 git switch main
 git merge --no-ff dev                  # 把攒的功能带过来
-node tools/release.mjs patch --push    # 同步三个版本号 + 提交 + 打标签 + 推送
+node tools/release.mjs patch --push    # 同步四个版本号 + 提交 + 打标签 + 推送
 git switch dev
 git merge main                         # 把 bump 提交同步回 dev
 ```
@@ -174,7 +174,7 @@ git push --follow-tags
 node tools/release.mjs patch --push
 ```
 
-**`release.mjs` 不发布 npm。** 它只同步三个版本号、提交、打标签并推送。
+**`release.mjs` 不发布 npm。** 它只同步四个版本号、提交、打标签并推送。
 推送 tag 触发 [`.github/workflows/release.yml`](../.github/workflows/release.yml) 先校验标签与 `package.json` 版本一致，再创建 GitHub Release；npm 发布工作流当前仅手动触发，详见 [`npm-publishing.md`](npm-publishing.md)。
 
 加 `--dry-run` 只预览不落盘：

@@ -29,7 +29,7 @@
 |---|---|---|---|
 | Claude Code | `.claude-plugin/` 清单，自动发现插件根的 `skills/` | `/plugin update`，按 `version` 判断 | 技能调用名带插件命名空间 |
 | Codex | `.codex-plugin/plugin.json` 的 `skills: "./skills/"`，`.agents/plugins/marketplace.json` 指仓库根 | 刷新 marketplace 后更新 | `architecture-scout` 的 `agents/openai.yaml` 是策略元数据；安装后加载缓存副本 |
-| Google Antigravity | `.antigravity-plugin/plugin.json` 原生清单，默认加载插件根 `skills/` | `agy plugin install` 重新安装替换副本 | `/<skill-name>` 调用；根 `AGENTS.md` 是被忽略的多平台 warning |
+| Google Antigravity | `.antigravity-plugin/plugin.json` 原生清单，默认加载插件根 `skills/` | `agy plugin install` 重新安装替换副本 | `/<skill-name>` 调用；根 `AGENTS.md` 是被忽略的多平台 warning（勿移除，非安装失败） |
 | DSH | npm 包装载 `src/index.js` 桥接，`dsh.bundle.patch` 挂载 | 装法决定：`link:` 直接读盘、`github:` 钉 commit、`github:…#tag` 钉标签 | 正文中的 `${CLAUDE_PLUGIN_ROOT}` 加载时展开 |
 
 DSH 的 `github:` 安装没有版本门控：lockfile 钉具体 commit，`pnpm update` 会重解析到分支最新 commit；要稳定版本应钉 tag（[docs/releasing.md](../../docs/releasing.md)）。

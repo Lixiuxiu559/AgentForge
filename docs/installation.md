@@ -85,6 +85,8 @@ claude plugin marketplace remove agentforge     # 移除 marketplace
 
 Claude Code 以 `.claude-plugin/plugin.json` 的 `version` 判断更新；本地目录来源直接读仓库，改动无需重新安装。也可以先运行 `claude plugin marketplace update agentforge` 刷新市场信息再更新插件。
 
+Claude Code 2.1.304 卸载后可能保留带 `.orphaned_at` 标记的旧缓存目录；这是缓存清理行为，不代表卸载失败。卸载是否完成以 `claude plugin list --json` 中不再出现 `agentforge@agentforge`，以及新会话中相关技能已注销为准，不要求手动清除缓存。
+
 ## Google Antigravity
 
 Antigravity 的原生插件清单位于 `.antigravity-plugin/plugin.json`（多平台仓库约定：与 `.claude-plugin/`、`.codex-plugin/` 并存时放在 `.antigravity-plugin/`，组件目录仍位于插件根）。清单使用 [Antigravity plugin.json schema](https://antigravity.google/schemas/v1/plugin.json)，默认加载插件根 `skills/`，不另列或复制技能目录。
@@ -106,7 +108,7 @@ agy plugin list
 agy plugin list --json
 ```
 
-本地安装不需要登录或访问市场；`agy plugin install <本地路径>` 会读取 `.antigravity-plugin/plugin.json` 并安装其中声明的十四个技能。`agy plugin validate --strict` 会把根目录 `AGENTS.md` 被 Antigravity 忽略的已知多平台 warning 当作失败，按官方多平台仓库建议使用非 strict 校验，或在 CI 中过滤该已知文件的 warning。
+本地安装不需要登录或访问市场；普通 `agy plugin install <本地路径>` 可用，它会读取 `.antigravity-plugin/plugin.json` 并安装其中声明的十四个技能。仓库根 `AGENTS.md` 位于多平台插件的 `rules/` 之外，会触发 `agy plugin validate --strict` 退出 1；这是已知 warning，不是安装失败，**勿移除仓库根 `AGENTS.md` 规范**。按官方多平台仓库建议使用非 strict 校验，或在 CI 中过滤该已知文件的 warning。
 
 ### 调用
 
@@ -131,10 +133,10 @@ agy plugin uninstall agentforge        # 卸载
 同一宿主内请只保留一种安装通道；不同宿主各自安装同一插件互不影响。
 
 - **不要在插件之外再复制技能**：插件已从仓库根 `skills/` 加载整套技能，不要再把 `skills/*` 复制到 `~/.claude/skills`、`~/.gemini/config/skills`、`~/.agents/skills` 或项目内的 `.agents/skills` 等技能目录；同名技能会叠加或产生歧义。
-- **Claude Code**：同时存在插件安装和独立技能目录时，用 `claude plugin list` / `claude plugin details agentforge` 核对，只保留一种来源；卸载插件后旧的技能目录也要一并清理。
+- **Claude Code**：同时存在插件安装和独立技能目录时，用 `claude plugin list` / `claude plugin details agentforge` 核对，只保留一种来源；若曾额外把技能复制到独立技能目录，才需清理那些目录（不是插件缓存）。
 - **Codex**：不要同时添加仓库 marketplace 和个人 marketplace 中指向同一仓库的重复条目，也不要把同一套技能另放到技能目录；用 `codex plugin list --json` 和 `codex plugin marketplace list --json` 检查重复副本，卸载时同时移除旧插件或 marketplace。
 - **Antigravity**：仓库已经提供原生 `.antigravity-plugin/plugin.json`，直接 `agy plugin install` 即可；不要再用 `agy plugin import claude` 导入同一套 AgentForge，也不要把插件目录同时复制到工作区 `.agents/plugins/` 和全局 `~/.gemini/config/plugins/`。插件 `name` 全局唯一，同名插件会发生冲突并静默丢弃其中一个；用 `agy plugin list --json` 检查已装来源和技能列表。
-- **升级前后**：卸载或重装后检查各平台的 list 输出与缓存目录，确认没有旧版本或重复条目残留。
+- **升级前后**：卸载或重装后以各平台 list 输出（如 `claude plugin list --json`、`codex plugin list --json`、`agy plugin list --json`）确认没有重复条目；缓存目录中的旧版本或带 `.orphaned_at` 的残留不等于仍在加载，不要求手动清除。
 
 ## DeepSeek Harness
 
